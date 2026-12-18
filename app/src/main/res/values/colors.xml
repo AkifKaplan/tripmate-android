@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Material 3 Travel Palette -->
+    <color name="tm_primary">#0F766E</color>
+    <color name="tm_on_primary">#FFFFFF</color>
+    <color name="tm_primary_container">#CCFBF1</color>
+    <color name="tm_on_primary_container">#115E59</color>
+
+    <color name="tm_secondary">#D97706</color>
+    <color name="tm_on_secondary">#FFFFFF</color>
+    <color name="tm_secondary_container">#FEF3C7</color>
+    <color name="tm_on_secondary_container">#92400E</color>
+
+    <color name="tm_background">#F4F7F9</color>
+    <color name="tm_surface">#FFFFFF</color>
+    <color name="tm_surface_variant">#E8EEF2</color>
+    <color name="tm_on_surface">#0F172A</color>
+    <color name="tm_on_surface_variant">#475569</color>
+    <color name="tm_outline">#CBD5E1</color>
+
+    <color name="tm_error">#DC2626</color>
+    <color name="tm_success">#16A34A</color>
+    <color name="tm_favorite_active">#E11D48</color>
+    <color name="tm_favorite_inactive">#94A3B8</color>
+    <color name="tm_weather_chip_bg">#E0F2FE</color>
+    <color name="tm_weather_chip_text">#0369A1</color>
+
+    <color name="tm_hero_start">#0F766E</color>
+    <color name="tm_hero_end">#115E59</color>
+    <color name="ic_launcher_background">#0F766E</color>
+</resources>

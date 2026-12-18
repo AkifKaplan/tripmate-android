@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TripMate</string>
+    <string name="app_full_title">TripMate – Akıllı Seyahat Asistanı</string>
+
+    <string name="nav_home">Ana Ekran</string>
+    <string name="nav_explore">Keşfet</string>
+    <string name="nav_settings">Ayarlar</string>
+
+    <string name="tab_plan">Seyahat Planı</string>
+    <string name="tab_budget">Bütçe</string>
+    <string name="tab_packing">Valiz</string>
+
+    <string name="retry">Tekrar Dene</string>
+    <string name="cancel">İptal</string>
+    <string name="save">Kaydet</string>
+    <string name="delete">Sil</string>
+    <string name="edit">Düzenle</string>
+    <string name="share_plan">Planı Paylaş</string>
+    <string name="add_place">+ Yer Ekle</string>
+    <string name="add_expense">+ Harcama Ekle</string>
+    <string name="add_packing_item">+ Eşya Ekle</string>
+    <string name="plan_trip">Seyahat Planla</string>
+
+    <string name="search_city_hint">81 il içinde ara (örn. İstanbul, Deniz)...</string>
+    <string name="filter_all">Tümü</string>
+    <string name="filter_favorites">Favoriler</string>
+
+    <string name="no_trips_title">Henüz planlanmış bir seyahatin yok</string>
+    <string name="no_trips_subtitle">Keşfet sekmesinden 81 ilden birini seçip ilk akıllı seyahat planını oluşturabilirsin.</string>
+    <string name="go_to_explore">Keşfet\'e Git</string>
+
+    <string name="settings_title">Ayarlar</string>
+    <string name="dark_mode_title">Karanlık Tema</string>
+    <string name="dark_mode_subtitle">Uygulama görünümünü koyu veya açık mod olarak değiştir</string>
+    <string name="sync_cities_title">81 İl Verisini Yeniden Senkronize Et</string>
+    <string name="sync_cities_subtitle">Şehir veritabanını uzak kaynak veya yerel yedek ile günceller (favorilerin korunur)</string>
+    <string name="sync_now">Şimdi Senkronize Et</string>
+</resources>
