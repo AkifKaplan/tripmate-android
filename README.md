@@ -42,4 +42,4 @@
 ./gradlew testDebugUnitTest
 ```
 
-> **Not:** Uzak GitHub Raw 81 il JSON adresini kullanmak için `ApiClient.REMOTE_CITIES_JSON_URL` sabitini güncelleyebilirsiniz; boş bırakıldığında uygulama yerel `app/src/main/assets/cities.json` veri setini otomatik kullanır.
+> **Not:** Uygulama, 81 il verisini `ApiClient.REMOTE_CITIES_JSON_URL` üzerinden (GitHub Raw JSON) çeker; internet bağlantısı olmadığında yerel `app/src/main/assets/cities.json` yedeğini otomatik kullanır.

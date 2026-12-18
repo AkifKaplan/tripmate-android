@@ -15,11 +15,12 @@ public final class ApiClient {
     private static final String CITIES_BASE_URL = "https://raw.githubusercontent.com/";
 
     /**
-     * Geliştirme ortamında boş bırakıldığında TripRepository otomatik olarak
+     * 81 il verisi için uzak GitHub Raw JSON adresi.
+     * Ağ hatası veya çevrimdışı durumda TripRepository otomatik olarak
      * yerel assets/cities.json yedeğini (Offline-First fallback) kullanır.
-     * Uzak GitHub Raw JSON tanımlandığında buradan güncellenebilir.
      */
-    public static final String REMOTE_CITIES_JSON_URL = "";
+    public static final String REMOTE_CITIES_JSON_URL =
+            "https://raw.githubusercontent.com/AkifKaplan/tripmate-android/main/app/src/main/assets/cities.json";
 
     private static volatile WeatherApiService weatherApiService;
     private static volatile CityApiService cityApiService;
