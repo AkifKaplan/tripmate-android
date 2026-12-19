@@ -19,8 +19,7 @@ public final class ApiClient {
      * Ağ hatası veya çevrimdışı durumda TripRepository otomatik olarak
      * yerel assets/cities.json yedeğini (Offline-First fallback) kullanır.
      */
-    public static final String REMOTE_CITIES_JSON_URL =
-            "https://raw.githubusercontent.com/AkifKaplan/tripmate-android/main/app/src/main/assets/cities.json";
+    public static final String REMOTE_CITIES_JSON_URL = "";
 
     private static volatile WeatherApiService weatherApiService;
     private static volatile CityApiService cityApiService;

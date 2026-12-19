@@ -42,4 +42,7 @@ public interface CityDao {
 
     @Query("UPDATE cities SET isFavorite = :isFavorite WHERE id = :cityId")
     void updateFavorite(int cityId, boolean isFavorite);
+
+    @Query("UPDATE cities SET imageUrl = :url, popularPlacesJson = :places WHERE id = :id")
+    void updatePhoto(int id, String url, String places);
 }

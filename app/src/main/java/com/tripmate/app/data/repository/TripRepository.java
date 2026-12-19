@@ -48,6 +48,8 @@ public class TripRepository {
 
     public static final String PREFS_NAME = "tripmate_prefs";
     public static final String KEY_IS_CITIES_LOADED = "isCitiesLoaded";
+    private static final String PHOTO_VERSION_KEY = "cityPhotoVersion";
+    private static final int PHOTO_VERSION = 2;
     public static final String KEY_DARK_MODE = "isDarkMode";
 
     private static final long MILLIS_PER_DAY = 86_400_000L;
@@ -142,19 +144,38 @@ public class TripRepository {
     }
 
     public void ensureCitiesLoaded() {
-        AppDatabase.DATABASE_EXECUTOR.execute(() -> {
-            int count = cityDao.getCityCountSync();
-            if (!isCitiesLoaded() || count == 0) {
-                syncCitiesInternal(false);
-            }
-        });
+        AppDatabase.DATABASE_EXECUTOR.execute(this::loadOrRefreshPhotos);
+    }
+
+    private synchronized void loadOrRefreshPhotos() {
+        if (!isCitiesLoaded() || cityDao.getCityCountSync() == 0) {
+            syncCitiesInternal(false);
+            return;
+        }
+        if (prefs.getInt(PHOTO_VERSION_KEY, 0) >= PHOTO_VERSION) return;
+        try {
+            List<City> cities = AssetJsonHelper.mapDtosToEntities(
+                    AssetJsonHelper.loadCityDtosFromAssets(appContext));
+            // Yalnızca fotoğraf adreslerini değiştir, kullanıcı kayıtlarını koru.
+            database.runInTransaction(() -> {
+                for (City city : cities) {
+                    cityDao.updatePhoto(city.getId(), city.getImageUrl(), city.getPopularPlacesJson());
+                    for (CityDto.PopularPlaceDto place : AssetJsonHelper.parsePopularPlaces(city.getPopularPlacesJson())) {
+                        tripPlaceDao.updatePhoto(place.getName(), place.getLat(), place.getLon(), place.getImageUrl());
+                    }
+                }
+            });
+            prefs.edit().putInt(PHOTO_VERSION_KEY, PHOTO_VERSION).apply();
+        } catch (java.io.IOException | RuntimeException ex) {
+            android.util.Log.w("TripMate", "Şehir fotoğrafları güncellenemedi", ex);
+        }
     }
 
     public void forceSyncCities() {
         AppDatabase.DATABASE_EXECUTOR.execute(() -> syncCitiesInternal(true));
     }
 
-    private void syncCitiesInternal(boolean isManualRefresh) {
+    private synchronized void syncCitiesInternal(boolean isManualRefresh) {
         citySyncState.postValue(SyncState.loading());
         try {
             List<CityDto> dtos = null;
@@ -196,7 +217,8 @@ public class TripRepository {
             }
 
             cityDao.insertAll(entities);
-            prefs.edit().putBoolean(KEY_IS_CITIES_LOADED, true).apply();
+            prefs.edit().putBoolean(KEY_IS_CITIES_LOADED, true)
+                    .putInt(PHOTO_VERSION_KEY, PHOTO_VERSION).apply();
 
             String sourceText = loadedFromRemote
                     ? entities.size() + " il uzak sunucudan güncellendi."

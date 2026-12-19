@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:gravity="center_vertical" android:orientation="horizontal"
+    android:paddingTop="5dp" android:paddingBottom="5dp"
+    android:background="?attr/selectableItemBackground" android:focusable="true">
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="96dp" android:layout_height="66dp"
+        android:layout_marginEnd="14dp" app:cardCornerRadius="12dp"
+        app:cardElevation="0dp" app:strokeWidth="0dp">
+        <ImageView android:id="@+id/placePhoto"
+            android:layout_width="match_parent" android:layout_height="match_parent"
+            android:importantForAccessibility="no" android:scaleType="centerCrop" />
+    </com.google.android.material.card.MaterialCardView>
+    <TextView android:id="@+id/placeTitle"
+        android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+        android:textSize="15sp" android:textColor="@color/tm_on_surface" android:fontFamily="sans-serif-medium" />
+</LinearLayout>

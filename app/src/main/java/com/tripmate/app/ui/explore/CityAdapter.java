@@ -9,7 +9,7 @@ import androidx.recyclerview.widget.DiffUtil;
 import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.bumptech.glide.Glide;
+import com.tripmate.app.utils.CityPhotos;
 import com.tripmate.app.R;
 import com.tripmate.app.data.local.entity.City;
 import com.tripmate.app.databinding.ItemCityBinding;
@@ -89,12 +89,7 @@ public class CityAdapter extends ListAdapter<City, CityAdapter.CityViewHolder> {
                     "Günlük Ort. Konaklama + Yemek: " + currencyFormat.format(dailyAvg) + " TL"
             );
 
-            Glide.with(binding.ivCityImage.getContext())
-                    .load(city.getImageUrl())
-                    .placeholder(R.drawable.bg_city_placeholder)
-                    .error(R.drawable.bg_city_placeholder)
-                    .centerCrop()
-                    .into(binding.ivCityImage);
+            CityPhotos.show(binding.ivCityImage, city);
 
             if (city.isFavorite()) {
                 binding.btnFavoriteCity.setImageResource(R.drawable.ic_favorite_filled);

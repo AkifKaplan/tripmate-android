@@ -4,15 +4,30 @@
     "name": "Adana",
     "region": "Akdeniz",
     "category": "Gastronomi",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Taskopru_Adana.jpg/640px-Taskopru_Adana.jpg",
-    "lat": 37.0000,
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Varda_Demiryolu_Koprusu.jpg/960px-Varda_Demiryolu_Koprusu.jpg",
+    "lat": 37.0,
     "lon": 35.3213,
     "avgHotelCost": 1500.0,
     "avgFoodCost": 650.0,
     "popularPlaces": [
-      {"name": "Taşköprü", "lat": 36.9862, "lon": 35.3352, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Taskopru_Adana.jpg/640px-Taskopru_Adana.jpg"},
-      {"name": "Sabancı Merkez Camii", "lat": 36.9914, "lon": 35.3343, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Sabanci_Central_Mosque.jpg/640px-Sabanci_Central_Mosque.jpg"},
-      {"name": "Varda Köprüsü", "lat": 37.2432, "lon": 34.9768, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Varda_Viaduct.jpg/640px-Varda_Viaduct.jpg"}
+      {
+        "name": "Taşköprü",
+        "lat": 36.9862,
+        "lon": 35.3352,
+        "imageUrl": "file:///android_asset/places/01_1.jpg"
+      },
+      {
+        "name": "Sabancı Merkez Camii",
+        "lat": 36.9914,
+        "lon": 35.3343,
+        "imageUrl": "file:///android_asset/places/01_2.jpg"
+      },
+      {
+        "name": "Varda Köprüsü",
+        "lat": 37.2432,
+        "lon": 34.9768,
+        "imageUrl": "file:///android_asset/places/01_3.jpg"
+      }
     ]
   },
   {
@@ -20,14 +35,24 @@
     "name": "Adıyaman",
     "region": "Güneydoğu Anadolu",
     "category": "Kültür",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Mount_Nemrut_statues.jpg/640px-Mount_Nemrut_statues.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/AdiyamanUhrturm.jpg/960px-AdiyamanUhrturm.jpg",
     "lat": 37.7648,
     "lon": 38.2786,
     "avgHotelCost": 1200.0,
     "avgFoodCost": 500.0,
     "popularPlaces": [
-      {"name": "Nemrut Dağı Milli Parkı", "lat": 37.9808, "lon": 38.7408, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Mount_Nemrut_statues.jpg/640px-Mount_Nemrut_statues.jpg"},
-      {"name": "Cendere Köprüsü", "lat": 37.9325, "lon": 38.6094, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Cendere_Bridge.jpg/640px-Cendere_Bridge.jpg"}
+      {
+        "name": "Nemrut Dağı Milli Parkı",
+        "lat": 37.9808,
+        "lon": 38.7408,
+        "imageUrl": "file:///android_asset/places/02_1.jpg"
+      },
+      {
+        "name": "Cendere Köprüsü",
+        "lat": 37.9325,
+        "lon": 38.6094,
+        "imageUrl": "file:///android_asset/places/02_2.jpg"
+      }
     ]
   },
   {
@@ -35,14 +60,24 @@
     "name": "Afyonkarahisar",
     "region": "Ege",
     "category": "Gastronomi",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Afyonkarahisar_Castle.jpg/640px-Afyonkarahisar_Castle.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Burgberg_Afyonkarahisar_02.jpg/960px-Burgberg_Afyonkarahisar_02.jpg",
     "lat": 38.7507,
     "lon": 30.5567,
     "avgHotelCost": 1600.0,
     "avgFoodCost": 550.0,
     "popularPlaces": [
-      {"name": "Afyonkarahisar Kalesi", "lat": 38.7586, "lon": 30.5319, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Afyonkarahisar_Castle.jpg/640px-Afyonkarahisar_Castle.jpg"},
-      {"name": "Frig Vadisi", "lat": 39.0628, "lon": 30.4647, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Phrygian_Valley.jpg/640px-Phrygian_Valley.jpg"}
+      {
+        "name": "Afyonkarahisar Kalesi",
+        "lat": 38.7586,
+        "lon": 30.5319,
+        "imageUrl": "file:///android_asset/places/03_1.jpg"
+      },
+      {
+        "name": "Frig Vadisi",
+        "lat": 39.0628,
+        "lon": 30.4647,
+        "imageUrl": "file:///android_asset/places/03_2.jpg"
+      }
     ]
   },
   {
@@ -50,14 +85,24 @@
     "name": "Ağrı",
     "region": "Doğu Anadolu",
     "category": "Doğa",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Ishak_Pasha_Palace.jpg/640px-Ishak_Pasha_Palace.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/00_3411_%C4%B0shak_Pa%C5%9Fa_Saray%C4%B1_-_Turkey.jpg/960px-00_3411_%C4%B0shak_Pa%C5%9Fa_Saray%C4%B1_-_Turkey.jpg",
     "lat": 39.7191,
     "lon": 43.0503,
     "avgHotelCost": 1150.0,
     "avgFoodCost": 450.0,
     "popularPlaces": [
-      {"name": "İshak Paşa Sarayı", "lat": 39.5205, "lon": 44.1292, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Ishak_Pasha_Palace.jpg/640px-Ishak_Pasha_Palace.jpg"},
-      {"name": "Ağrı Dağı", "lat": 39.7024, "lon": 44.2991, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Mount_Ararat.jpg/640px-Mount_Ararat.jpg"}
+      {
+        "name": "İshak Paşa Sarayı",
+        "lat": 39.5205,
+        "lon": 44.1292,
+        "imageUrl": "file:///android_asset/places/04_1.jpg"
+      },
+      {
+        "name": "Ağrı Dağı",
+        "lat": 39.7024,
+        "lon": 44.2991,
+        "imageUrl": "file:///android_asset/places/04_2.jpg"
+      }
     ]
   },
   {
@@ -65,14 +110,24 @@
     "name": "Amasya",
     "region": "Karadeniz",
     "category": "Kültür",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Amasya_Yaliboyu.jpg/640px-Amasya_Yaliboyu.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Ye%C5%9Fil%C4%B1rmak2.jpg/960px-Ye%C5%9Fil%C4%B1rmak2.jpg",
     "lat": 40.6499,
     "lon": 35.8353,
     "avgHotelCost": 1400.0,
     "avgFoodCost": 500.0,
     "popularPlaces": [
-      {"name": "Kral Kaya Mezarları", "lat": 40.6542, "lon": 35.8315, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Amasya_Yaliboyu.jpg/640px-Amasya_Yaliboyu.jpg"},
-      {"name": "Yalıboyu Evleri", "lat": 40.6525, "lon": 35.8331, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Amasya_Yaliboyu.jpg/640px-Amasya_Yaliboyu.jpg"}
+      {
+        "name": "Kral Kaya Mezarları",
+        "lat": 40.6542,
+        "lon": 35.8315,
+        "imageUrl": "file:///android_asset/places/05_1.jpg"
+      },
+      {
+        "name": "Yalıboyu Evleri",
+        "lat": 40.6525,
+        "lon": 35.8331,
+        "imageUrl": "file:///android_asset/places/05_2.jpg"
+      }
     ]
   },
   {
@@ -80,15 +135,30 @@
     "name": "Ankara",
     "region": "İç Anadolu",
     "category": "Kültür",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Anitkabir_Ankara.jpg/640px-Anitkabir_Ankara.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Ankara_asv2021-10_img11_view_from_Atakule_mall.jpg/960px-Ankara_asv2021-10_img11_view_from_Atakule_mall.jpg",
     "lat": 39.9334,
     "lon": 32.8597,
     "avgHotelCost": 1900.0,
     "avgFoodCost": 700.0,
     "popularPlaces": [
-      {"name": "Anıtkabir", "lat": 39.9251, "lon": 32.8369, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Anitkabir_Ankara.jpg/640px-Anitkabir_Ankara.jpg"},
-      {"name": "Ankara Kalesi", "lat": 39.9412, "lon": 32.8644, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Ankara_Castle.jpg/640px-Ankara_Castle.jpg"},
-      {"name": "Anadolu Medeniyetleri Müzesi", "lat": 39.9383, "lon": 32.8619, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Museum_of_Anatolian_Civilizations.jpg/640px-Museum_of_Anatolian_Civilizations.jpg"}
+      {
+        "name": "Anıtkabir",
+        "lat": 39.9251,
+        "lon": 32.8369,
+        "imageUrl": "file:///android_asset/places/06_1.jpg"
+      },
+      {
+        "name": "Ankara Kalesi",
+        "lat": 39.9412,
+        "lon": 32.8644,
+        "imageUrl": "file:///android_asset/places/06_2.jpg"
+      },
+      {
+        "name": "Anadolu Medeniyetleri Müzesi",
+        "lat": 39.9383,
+        "lon": 32.8619,
+        "imageUrl": "file:///android_asset/places/06_3.jpg"
+      }
     ]
   },
   {
@@ -96,15 +166,30 @@
     "name": "Antalya",
     "region": "Akdeniz",
     "category": "Deniz",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Antalya_Kaleici.jpg/640px-Antalya_Kaleici.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Falezlerden_Antalya_Konyaalt%C4%B1_Plaj%C4%B1na_do%C4%9Fru_bir_g%C3%B6r%C3%BCn%C3%BCm.jpg/960px-Falezlerden_Antalya_Konyaalt%C4%B1_Plaj%C4%B1na_do%C4%9Fru_bir_g%C3%B6r%C3%BCn%C3%BCm.jpg",
     "lat": 36.8969,
     "lon": 30.7133,
     "avgHotelCost": 2400.0,
     "avgFoodCost": 850.0,
     "popularPlaces": [
-      {"name": "Kaleiçi", "lat": 36.8841, "lon": 30.7056, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Antalya_Kaleici.jpg/640px-Antalya_Kaleici.jpg"},
-      {"name": "Düden Şelalesi", "lat": 36.9633, "lon": 30.7267, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Duden_Waterfalls.jpg/640px-Duden_Waterfalls.jpg"},
-      {"name": "Konyaaltı Plajı", "lat": 36.8632, "lon": 30.6373, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Konyaalti_Beach.jpg/640px-Konyaalti_Beach.jpg"}
+      {
+        "name": "Kaleiçi",
+        "lat": 36.8841,
+        "lon": 30.7056,
+        "imageUrl": "file:///android_asset/places/07_1.jpg"
+      },
+      {
+        "name": "Düden Şelalesi",
+        "lat": 36.9633,
+        "lon": 30.7267,
+        "imageUrl": "file:///android_asset/places/07_2.jpg"
+      },
+      {
+        "name": "Konyaaltı Plajı",
+        "lat": 36.8632,
+        "lon": 30.6373,
+        "imageUrl": "file:///android_asset/places/07_3.jpg"
+      }
     ]
   },
   {
@@ -112,14 +197,24 @@
     "name": "Artvin",
     "region": "Karadeniz",
     "category": "Doğa",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Borcka_Karagol.jpg/640px-Borcka_Karagol.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/General_view_of_Artvin_from_the_small_town_of_Svet%2C_Prokudin-Gorsky.jpg/960px-General_view_of_Artvin_from_the_small_town_of_Svet%2C_Prokudin-Gorsky.jpg",
     "lat": 41.1828,
     "lon": 41.8183,
     "avgHotelCost": 1350.0,
     "avgFoodCost": 500.0,
     "popularPlaces": [
-      {"name": "Borçka Karagöl", "lat": 41.3879, "lon": 41.8529, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Borcka_Karagol.jpg/640px-Borcka_Karagol.jpg"},
-      {"name": "Şavşat Karagöl", "lat": 41.3075, "lon": 42.4878, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Borcka_Karagol.jpg/640px-Borcka_Karagol.jpg"}
+      {
+        "name": "Borçka Karagöl",
+        "lat": 41.3879,
+        "lon": 41.8529,
+        "imageUrl": "file:///android_asset/places/08_1.jpg"
+      },
+      {
+        "name": "Şavşat Karagöl",
+        "lat": 41.3075,
+        "lon": 42.4878,
+        "imageUrl": "file:///android_asset/places/08_2.jpg"
+      }
     ]
   },
   {
@@ -127,14 +222,24 @@
     "name": "Aydın",
     "region": "Ege",
     "category": "Deniz",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Kusadasi_Pigeon_Island.jpg/640px-Kusadasi_Pigeon_Island.jpg",
-    "lat": 37.8560,
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Tralleis%2C_AYDIN_-_panoramio.jpg/960px-Tralleis%2C_AYDIN_-_panoramio.jpg",
+    "lat": 37.856,
     "lon": 27.8416,
     "avgHotelCost": 1950.0,
     "avgFoodCost": 700.0,
     "popularPlaces": [
-      {"name": "Kuşadası Güvercinada", "lat": 37.8636, "lon": 27.2483, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Kusadasi_Pigeon_Island.jpg/640px-Kusadasi_Pigeon_Island.jpg"},
-      {"name": "Didim Apollon Tapınağı", "lat": 37.3849, "lon": 27.2563, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Didyma_Temple.jpg/640px-Didyma_Temple.jpg"}
+      {
+        "name": "Kuşadası Güvercinada",
+        "lat": 37.8636,
+        "lon": 27.2483,
+        "imageUrl": "file:///android_asset/places/09_1.jpg"
+      },
+      {
+        "name": "Didim Apollon Tapınağı",
+        "lat": 37.3849,
+        "lon": 27.2563,
+        "imageUrl": "file:///android_asset/places/09_2.jpg"
+      }
     ]
   },
   {
@@ -142,14 +247,24 @@
     "name": "Balıkesir",
     "region": "Marmara",
     "category": "Deniz",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Ayvalik_Cunda.jpg/640px-Ayvalik_Cunda.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/General_view_of_Ayval%C4%B1k_%28cropped%29.jpg/500px-General_view_of_Ayval%C4%B1k_%28cropped%29.jpg",
     "lat": 39.6484,
     "lon": 27.8826,
     "avgHotelCost": 1850.0,
     "avgFoodCost": 650.0,
     "popularPlaces": [
-      {"name": "Cunda Adası", "lat": 39.3324, "lon": 26.6525, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Ayvalik_Cunda.jpg/640px-Ayvalik_Cunda.jpg"},
-      {"name": "Kazdağları Milli Parkı", "lat": 39.6497, "lon": 26.9392, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Kazdaglari.jpg/640px-Kazdaglari.jpg"}
+      {
+        "name": "Cunda Adası",
+        "lat": 39.3324,
+        "lon": 26.6525,
+        "imageUrl": "file:///android_asset/places/10_1.jpg"
+      },
+      {
+        "name": "Kazdağları Milli Parkı",
+        "lat": 39.6497,
+        "lon": 26.9392,
+        "imageUrl": "file:///android_asset/places/10_2.jpg"
+      }
     ]
   },
   {
@@ -157,14 +272,24 @@
     "name": "Bilecik",
     "region": "Marmara",
     "category": "Kültür",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Sogut_Ertugrul_Gazi.jpg/640px-Sogut_Ertugrul_Gazi.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Bilecik_Panaroma.jpg/500px-Bilecik_Panaroma.jpg",
     "lat": 40.1451,
     "lon": 29.9799,
     "avgHotelCost": 1200.0,
     "avgFoodCost": 450.0,
     "popularPlaces": [
-      {"name": "Şeyh Edebali Türbesi", "lat": 40.1518, "lon": 29.9922, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Sogut_Ertugrul_Gazi.jpg/640px-Sogut_Ertugrul_Gazi.jpg"},
-      {"name": "Ertuğrul Gazi Türbesi (Söğüt)", "lat": 40.0258, "lon": 30.1819, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Sogut_Ertugrul_Gazi.jpg/640px-Sogut_Ertugrul_Gazi.jpg"}
+      {
+        "name": "Şeyh Edebali Türbesi",
+        "lat": 40.1518,
+        "lon": 29.9922,
+        "imageUrl": "file:///android_asset/places/11_1.jpg"
+      },
+      {
+        "name": "Ertuğrul Gazi Türbesi (Söğüt)",
+        "lat": 40.0258,
+        "lon": 30.1819,
+        "imageUrl": "file:///android_asset/places/11_2.jpg"
+      }
     ]
   },
   {
@@ -172,14 +297,24 @@
     "name": "Bingöl",
     "region": "Doğu Anadolu",
     "category": "Doğa",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Bingol_Yuzen_Adalar.jpg/640px-Bingol_Yuzen_Adalar.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Bingolcitycenter.jpg/500px-Bingolcitycenter.jpg",
     "lat": 38.8855,
     "lon": 40.4966,
     "avgHotelCost": 1100.0,
     "avgFoodCost": 450.0,
     "popularPlaces": [
-      {"name": "Yüzen Adalar Tabiat Anıtı", "lat": 38.9439, "lon": 40.9169, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Bingol_Yuzen_Adalar.jpg/640px-Bingol_Yuzen_Adalar.jpg"},
-      {"name": "Hesarek Kayak Merkezi", "lat": 38.8594, "lon": 40.2738, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Bingol_Yuzen_Adalar.jpg/640px-Bingol_Yuzen_Adalar.jpg"}
+      {
+        "name": "Yüzen Adalar Tabiat Anıtı",
+        "lat": 38.9439,
+        "lon": 40.9169,
+        "imageUrl": "file:///android_asset/places/12_1.jpg"
+      },
+      {
+        "name": "Hesarek Kayak Merkezi",
+        "lat": 38.8594,
+        "lon": 40.2738,
+        "imageUrl": "file:///android_asset/places/12_2.jpg"
+      }
     ]
   },
   {
@@ -187,14 +322,24 @@
     "name": "Bitlis",
     "region": "Doğu Anadolu",
     "category": "Doğa",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Nemrut_Crater_Lake.jpg/640px-Nemrut_Crater_Lake.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Bitlis_Kalesi%2C_Bitlis.jpg/500px-Bitlis_Kalesi%2C_Bitlis.jpg",
     "lat": 38.4006,
     "lon": 42.1095,
     "avgHotelCost": 1150.0,
     "avgFoodCost": 450.0,
     "popularPlaces": [
-      {"name": "Nemrut Krater Gölü", "lat": 38.6272, "lon": 42.2261, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Nemrut_Crater_Lake.jpg/640px-Nemrut_Crater_Lake.jpg"},
-      {"name": "Ahlat Selçuklu Mezarlığı", "lat": 38.7536, "lon": 42.4936, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Ahlat_Seljuk_Cemetery.jpg/640px-Ahlat_Seljuk_Cemetery.jpg"}
+      {
+        "name": "Nemrut Krater Gölü",
+        "lat": 38.6272,
+        "lon": 42.2261,
+        "imageUrl": "file:///android_asset/places/13_1.jpg"
+      },
+      {
+        "name": "Ahlat Selçuklu Mezarlığı",
+        "lat": 38.7536,
+        "lon": 42.4936,
+        "imageUrl": "file:///android_asset/places/13_2.jpg"
+      }
     ]
   },
   {
@@ -202,15 +347,30 @@
     "name": "Bolu",
     "region": "Karadeniz",
     "category": "Doğa",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Yedigoller_National_Park.jpg/640px-Yedigoller_National_Park.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Bolu_Izzet_Baysal_Caddesi_june_2019_3097.jpg/330px-Bolu_Izzet_Baysal_Caddesi_june_2019_3097.jpg",
     "lat": 40.7392,
     "lon": 31.6089,
     "avgHotelCost": 2100.0,
     "avgFoodCost": 650.0,
     "popularPlaces": [
-      {"name": "Abant Gölü", "lat": 40.6063, "lon": 31.2781, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Lake_Abant.jpg/640px-Lake_Abant.jpg"},
-      {"name": "Yedigöller Milli Parkı", "lat": 40.9417, "lon": 31.7478, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Yedigoller_National_Park.jpg/640px-Yedigoller_National_Park.jpg"},
-      {"name": "Gölcük Tabiat Parkı", "lat": 40.6542, "lon": 31.6275, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Lake_Abant.jpg/640px-Lake_Abant.jpg"}
+      {
+        "name": "Abant Gölü",
+        "lat": 40.6063,
+        "lon": 31.2781,
+        "imageUrl": "file:///android_asset/places/14_1.jpg"
+      },
+      {
+        "name": "Yedigöller Milli Parkı",
+        "lat": 40.9417,
+        "lon": 31.7478,
+        "imageUrl": "file:///android_asset/places/14_2.jpg"
+      },
+      {
+        "name": "Gölcük Tabiat Parkı",
+        "lat": 40.6542,
+        "lon": 31.6275,
+        "imageUrl": "file:///android_asset/places/14_3.jpg"
+      }
     ]
   },
   {
@@ -218,14 +378,24 @@
     "name": "Burdur",
     "region": "Akdeniz",
     "category": "Doğa",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Lake_Salda.jpg/640px-Lake_Salda.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Burdur_manzara_-_panoramio.jpg/960px-Burdur_manzara_-_panoramio.jpg",
     "lat": 37.7203,
     "lon": 30.2908,
     "avgHotelCost": 1300.0,
     "avgFoodCost": 480.0,
     "popularPlaces": [
-      {"name": "Salda Gölü", "lat": 37.5478, "lon": 29.6778, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Lake_Salda.jpg/640px-Lake_Salda.jpg"},
-      {"name": "Sagalassos Antik Kenti", "lat": 37.6778, "lon": 30.5194, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Sagalassos.jpg/640px-Sagalassos.jpg"}
+      {
+        "name": "Salda Gölü",
+        "lat": 37.5478,
+        "lon": 29.6778,
+        "imageUrl": "file:///android_asset/places/15_1.jpg"
+      },
+      {
+        "name": "Sagalassos Antik Kenti",
+        "lat": 37.6778,
+        "lon": 30.5194,
+        "imageUrl": "file:///android_asset/places/15_2.jpg"
+      }
     ]
   },
   {
@@ -233,15 +403,30 @@
     "name": "Bursa",
     "region": "Marmara",
     "category": "Kültür",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Bursa_Ulu_Camii.jpg/640px-Bursa_Ulu_Camii.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Hudavendigar_Park_in_Bursa_Turkey.jpg/500px-Hudavendigar_Park_in_Bursa_Turkey.jpg",
     "lat": 40.1885,
-    "lon": 29.0610,
+    "lon": 29.061,
     "avgHotelCost": 1800.0,
     "avgFoodCost": 700.0,
     "popularPlaces": [
-      {"name": "Uludağ Milli Parkı", "lat": 40.1056, "lon": 29.1319, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Uludag_Bursa.jpg/640px-Uludag_Bursa.jpg"},
-      {"name": "Cumalıkızık Köyü", "lat": 40.1755, "lon": 29.1725, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Cumalikizik.jpg/640px-Cumalikizik.jpg"},
-      {"name": "Bursa Ulu Camii", "lat": 40.1839, "lon": 29.0617, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Bursa_Ulu_Camii.jpg/640px-Bursa_Ulu_Camii.jpg"}
+      {
+        "name": "Uludağ Milli Parkı",
+        "lat": 40.1056,
+        "lon": 29.1319,
+        "imageUrl": "file:///android_asset/places/16_1.jpg"
+      },
+      {
+        "name": "Cumalıkızık Köyü",
+        "lat": 40.1755,
+        "lon": 29.1725,
+        "imageUrl": "file:///android_asset/places/16_2.jpg"
+      },
+      {
+        "name": "Bursa Ulu Camii",
+        "lat": 40.1839,
+        "lon": 29.0617,
+        "imageUrl": "file:///android_asset/places/16_3.jpg"
+      }
     ]
   },
   {
@@ -249,15 +434,30 @@
     "name": "Çanakkale",
     "region": "Marmara",
     "category": "Kültür",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Trojan_Horse_Canakkale.jpg/640px-Trojan_Horse_Canakkale.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Havadan_cnk.jpg/330px-Havadan_cnk.jpg",
     "lat": 40.1553,
     "lon": 26.4142,
     "avgHotelCost": 1750.0,
     "avgFoodCost": 620.0,
     "popularPlaces": [
-      {"name": "Gelibolu Şehitler Abidesi", "lat": 40.0503, "lon": 26.2183, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Canakkale_Martyrs_Memorial.jpg/640px-Canakkale_Martyrs_Memorial.jpg"},
-      {"name": "Troya Antik Kenti", "lat": 39.9575, "lon": 26.2389, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Trojan_Horse_Canakkale.jpg/640px-Trojan_Horse_Canakkale.jpg"},
-      {"name": "Bozcaada", "lat": 39.8358, "lon": 26.0711, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Bozcaada_Castle.jpg/640px-Bozcaada_Castle.jpg"}
+      {
+        "name": "Gelibolu Şehitler Abidesi",
+        "lat": 40.0503,
+        "lon": 26.2183,
+        "imageUrl": "file:///android_asset/places/17_1.jpg"
+      },
+      {
+        "name": "Troya Antik Kenti",
+        "lat": 39.9575,
+        "lon": 26.2389,
+        "imageUrl": "file:///android_asset/places/17_2.jpg"
+      },
+      {
+        "name": "Bozcaada",
+        "lat": 39.8358,
+        "lon": 26.0711,
+        "imageUrl": "file:///android_asset/places/17_3.jpg"
+      }
     ]
   },
   {
@@ -265,14 +465,24 @@
     "name": "Çankırı",
     "region": "İç Anadolu",
     "category": "Doğa",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Cankiri_Salt_Cave.jpg/640px-Cankiri_Salt_Cave.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/General_view_of_%C3%87ank%C4%B1r%C4%B1.jpeg/960px-General_view_of_%C3%87ank%C4%B1r%C4%B1.jpeg",
     "lat": 40.6013,
     "lon": 33.6134,
     "avgHotelCost": 1150.0,
     "avgFoodCost": 450.0,
     "popularPlaces": [
-      {"name": "Tuz Mağarası", "lat": 40.5314, "lon": 33.7606, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Cankiri_Salt_Cave.jpg/640px-Cankiri_Salt_Cave.jpg"},
-      {"name": "Ilgaz Dağı Milli Parkı", "lat": 41.0642, "lon": 33.7322, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Ilgaz_Mountain.jpg/640px-Ilgaz_Mountain.jpg"}
+      {
+        "name": "Tuz Mağarası",
+        "lat": 40.5314,
+        "lon": 33.7606,
+        "imageUrl": "file:///android_asset/places/18_1.jpg"
+      },
+      {
+        "name": "Ilgaz Dağı Milli Parkı",
+        "lat": 41.0642,
+        "lon": 33.7322,
+        "imageUrl": "file:///android_asset/places/18_2.jpg"
+      }
     ]
   },
   {
@@ -280,14 +490,24 @@
     "name": "Çorum",
     "region": "Karadeniz",
     "category": "Kültür",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Hattusa_Lion_Gate.jpg/640px-Hattusa_Lion_Gate.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/CorumMuseum1.jpg/960px-CorumMuseum1.jpg",
     "lat": 40.5506,
     "lon": 34.9556,
     "avgHotelCost": 1200.0,
     "avgFoodCost": 480.0,
     "popularPlaces": [
-      {"name": "Hattuşa Antik Kenti", "lat": 40.0197, "lon": 34.6153, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Hattusa_Lion_Gate.jpg/640px-Hattusa_Lion_Gate.jpg"},
-      {"name": "Alacahöyük", "lat": 40.2344, "lon": 34.6961, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Hattusa_Lion_Gate.jpg/640px-Hattusa_Lion_Gate.jpg"}
+      {
+        "name": "Hattuşa Antik Kenti",
+        "lat": 40.0197,
+        "lon": 34.6153,
+        "imageUrl": "file:///android_asset/places/19_1.jpg"
+      },
+      {
+        "name": "Alacahöyük",
+        "lat": 40.2344,
+        "lon": 34.6961,
+        "imageUrl": "file:///android_asset/places/19_2.jpg"
+      }
     ]
   },
   {
@@ -295,14 +515,24 @@
     "name": "Denizli",
     "region": "Ege",
     "category": "Doğa",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Pamukkale_travertines.jpg/640px-Pamukkale_travertines.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Pamukkale_Traventines%2C_Turkey.jpg/500px-Pamukkale_Traventines%2C_Turkey.jpg",
     "lat": 37.7765,
     "lon": 29.0864,
     "avgHotelCost": 1750.0,
     "avgFoodCost": 600.0,
     "popularPlaces": [
-      {"name": "Pamukkale Travertenleri", "lat": 37.9204, "lon": 29.1211, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Pamukkale_travertines.jpg/640px-Pamukkale_travertines.jpg"},
-      {"name": "Hierapolis Antik Kenti", "lat": 37.9250, "lon": 29.1264, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Hierapolis_Theatre.jpg/640px-Hierapolis_Theatre.jpg"}
+      {
+        "name": "Pamukkale Travertenleri",
+        "lat": 37.9204,
+        "lon": 29.1211,
+        "imageUrl": "file:///android_asset/places/20_1.jpg"
+      },
+      {
+        "name": "Hierapolis Antik Kenti",
+        "lat": 37.925,
+        "lon": 29.1264,
+        "imageUrl": "file:///android_asset/places/20_2.jpg"
+      }
     ]
   },
   {
@@ -310,15 +540,30 @@
     "name": "Diyarbakır",
     "region": "Güneydoğu Anadolu",
     "category": "Kültür",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Diyarbakir_Walls.jpg/640px-Diyarbakir_Walls.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Diyarbak%C4%B1r_Surlar%C4%B1%2C_Diyarbak%C4%B1r_Turkey.jpg/960px-Diyarbak%C4%B1r_Surlar%C4%B1%2C_Diyarbak%C4%B1r_Turkey.jpg",
     "lat": 37.9144,
     "lon": 40.2306,
     "avgHotelCost": 1450.0,
     "avgFoodCost": 580.0,
     "popularPlaces": [
-      {"name": "Diyarbakır Surları ve Hevsel Bahçeleri", "lat": 37.9102, "lon": 40.2403, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Diyarbakir_Walls.jpg/640px-Diyarbakir_Walls.jpg"},
-      {"name": "On Gözlü Köprü", "lat": 37.8878, "lon": 40.2286, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Ten_Eyed_Bridge.jpg/640px-Ten_Eyed_Bridge.jpg"},
-      {"name": "Diyarbakır Ulu Camii", "lat": 37.9125, "lon": 40.2361, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Diyarbakir_Walls.jpg/640px-Diyarbakir_Walls.jpg"}
+      {
+        "name": "Diyarbakır Surları ve Hevsel Bahçeleri",
+        "lat": 37.9102,
+        "lon": 40.2403,
+        "imageUrl": "file:///android_asset/places/21_1.jpg"
+      },
+      {
+        "name": "On Gözlü Köprü",
+        "lat": 37.8878,
+        "lon": 40.2286,
+        "imageUrl": "file:///android_asset/places/21_2.jpg"
+      },
+      {
+        "name": "Diyarbakır Ulu Camii",
+        "lat": 37.9125,
+        "lon": 40.2361,
+        "imageUrl": "file:///android_asset/places/21_3.jpg"
+      }
     ]
   },
   {
@@ -326,14 +571,24 @@
     "name": "Edirne",
     "region": "Marmara",
     "category": "Kültür",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Selimiye_Mosque_Edirne.jpg/640px-Selimiye_Mosque_Edirne.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Selimiye_Mosque_and_The_Statue_of_Architect_Sinan_-_panoramio.jpg/330px-Selimiye_Mosque_and_The_Statue_of_Architect_Sinan_-_panoramio.jpg",
     "lat": 41.6771,
     "lon": 26.5557,
     "avgHotelCost": 1500.0,
     "avgFoodCost": 580.0,
     "popularPlaces": [
-      {"name": "Selimiye Camii", "lat": 41.6781, "lon": 26.5594, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Selimiye_Mosque_Edirne.jpg/640px-Selimiye_Mosque_Edirne.jpg"},
-      {"name": "Meriç Köprüsü", "lat": 41.6633, "lon": 26.5519, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Meric_Bridge.jpg/640px-Meric_Bridge.jpg"}
+      {
+        "name": "Selimiye Camii",
+        "lat": 41.6781,
+        "lon": 26.5594,
+        "imageUrl": "file:///android_asset/places/22_1.jpg"
+      },
+      {
+        "name": "Meriç Köprüsü",
+        "lat": 41.6633,
+        "lon": 26.5519,
+        "imageUrl": "file:///android_asset/places/22_2.jpg"
+      }
     ]
   },
   {
@@ -341,14 +596,24 @@
     "name": "Elazığ",
     "region": "Doğu Anadolu",
     "category": "Kültür",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Harput_Castle.jpg/640px-Harput_Castle.jpg",
-    "lat": 38.6810,
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Harput_Ak%C5%9Fam_2.jpg/500px-Harput_Ak%C5%9Fam_2.jpg",
+    "lat": 38.681,
     "lon": 39.2264,
     "avgHotelCost": 1250.0,
     "avgFoodCost": 480.0,
     "popularPlaces": [
-      {"name": "Harput Kalesi", "lat": 38.7058, "lon": 39.2597, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Harput_Castle.jpg/640px-Harput_Castle.jpg"},
-      {"name": "Hazar Gölü", "lat": 38.4833, "lon": 39.4167, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Lake_Hazar.jpg/640px-Lake_Hazar.jpg"}
+      {
+        "name": "Harput Kalesi",
+        "lat": 38.7058,
+        "lon": 39.2597,
+        "imageUrl": "file:///android_asset/places/23_1.jpg"
+      },
+      {
+        "name": "Hazar Gölü",
+        "lat": 38.4833,
+        "lon": 39.4167,
+        "imageUrl": "file:///android_asset/places/23_2.jpg"
+      }
     ]
   },
   {
@@ -356,14 +621,24 @@
     "name": "Erzincan",
     "region": "Doğu Anadolu",
     "category": "Doğa",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Girlevik_Waterfall.jpg/640px-Girlevik_Waterfall.jpg",
-    "lat": 39.7500,
-    "lon": 39.5000,
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Erzincanmerkezi.jpg/500px-Erzincanmerkezi.jpg",
+    "lat": 39.75,
+    "lon": 39.5,
     "avgHotelCost": 1250.0,
     "avgFoodCost": 480.0,
     "popularPlaces": [
-      {"name": "Girlevik Şelalesi", "lat": 39.5867, "lon": 39.7369, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Girlevik_Waterfall.jpg/640px-Girlevik_Waterfall.jpg"},
-      {"name": "Kemaliye Karanlık Kanyon", "lat": 39.2578, "lon": 38.4972, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Dark_Canyon_Kemaliye.jpg/640px-Dark_Canyon_Kemaliye.jpg"}
+      {
+        "name": "Girlevik Şelalesi",
+        "lat": 39.5867,
+        "lon": 39.7369,
+        "imageUrl": "file:///android_asset/places/24_1.jpg"
+      },
+      {
+        "name": "Kemaliye Karanlık Kanyon",
+        "lat": 39.2578,
+        "lon": 38.4972,
+        "imageUrl": "file:///android_asset/places/24_2.jpg"
+      }
     ]
   },
   {
@@ -371,14 +646,24 @@
     "name": "Erzurum",
     "region": "Doğu Anadolu",
     "category": "Kültür",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Cifte_Minareli_Medrese.jpg/640px-Cifte_Minareli_Medrese.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/%C3%87ifte_Minareli_Medrese.JPG/500px-%C3%87ifte_Minareli_Medrese.JPG",
     "lat": 39.9043,
     "lon": 41.2679,
     "avgHotelCost": 1700.0,
     "avgFoodCost": 580.0,
     "popularPlaces": [
-      {"name": "Çifte Minareli Medrese", "lat": 39.9056, "lon": 41.2789, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Cifte_Minareli_Medrese.jpg/640px-Cifte_Minareli_Medrese.jpg"},
-      {"name": "Palandöken Kayak Merkezi", "lat": 39.8511, "lon": 41.2817, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Palandoken.jpg/640px-Palandoken.jpg"}
+      {
+        "name": "Çifte Minareli Medrese",
+        "lat": 39.9056,
+        "lon": 41.2789,
+        "imageUrl": "file:///android_asset/places/25_1.jpg"
+      },
+      {
+        "name": "Palandöken Kayak Merkezi",
+        "lat": 39.8511,
+        "lon": 41.2817,
+        "imageUrl": "file:///android_asset/places/25_2.jpg"
+      }
     ]
   },
   {
@@ -386,15 +671,30 @@
     "name": "Eskişehir",
     "region": "İç Anadolu",
     "category": "Kültür",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Odunpazari_Eskisehir.jpg/640px-Odunpazari_Eskisehir.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Sazova_Park_2.jpg/500px-Sazova_Park_2.jpg",
     "lat": 39.7767,
     "lon": 30.5206,
     "avgHotelCost": 1650.0,
     "avgFoodCost": 600.0,
     "popularPlaces": [
-      {"name": "Odunpazarı Evleri", "lat": 39.7644, "lon": 30.5247, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Odunpazari_Eskisehir.jpg/640px-Odunpazari_Eskisehir.jpg"},
-      {"name": "Sazova Bilim Kültür Parkı", "lat": 39.7656, "lon": 30.4744, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Sazova_Park.jpg/640px-Sazova_Park.jpg"},
-      {"name": "Porsuk Çayı ve Adalar", "lat": 39.7764, "lon": 30.5172, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Odunpazari_Eskisehir.jpg/640px-Odunpazari_Eskisehir.jpg"}
+      {
+        "name": "Odunpazarı Evleri",
+        "lat": 39.7644,
+        "lon": 30.5247,
+        "imageUrl": "file:///android_asset/places/26_1.jpg"
+      },
+      {
+        "name": "Sazova Bilim Kültür Parkı",
+        "lat": 39.7656,
+        "lon": 30.4744,
+        "imageUrl": "file:///android_asset/places/26_2.jpg"
+      },
+      {
+        "name": "Porsuk Çayı ve Adalar",
+        "lat": 39.7764,
+        "lon": 30.5172,
+        "imageUrl": "file:///android_asset/places/26_3.jpg"
+      }
     ]
   },
   {
@@ -402,15 +702,30 @@
     "name": "Gaziantep",
     "region": "Güneydoğu Anadolu",
     "category": "Gastronomi",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Zeugma_Mosaic_Museum.jpg/640px-Zeugma_Mosaic_Museum.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Gaziantepskyline.jpg/500px-Gaziantepskyline.jpg",
     "lat": 37.0662,
     "lon": 37.3833,
     "avgHotelCost": 1650.0,
     "avgFoodCost": 750.0,
     "popularPlaces": [
-      {"name": "Zeugma Mozaik Müzesi", "lat": 37.0758, "lon": 37.3861, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Zeugma_Mosaic_Museum.jpg/640px-Zeugma_Mosaic_Museum.jpg"},
-      {"name": "Gaziantep Kalesi ve Bakırcılar Çarşısı", "lat": 37.0664, "lon": 37.3833, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Gaziantep_Castle.jpg/640px-Gaziantep_Castle.jpg"},
-      {"name": "Rumkale", "lat": 37.2714, "lon": 37.8378, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Rumkale.jpg/640px-Rumkale.jpg"}
+      {
+        "name": "Zeugma Mozaik Müzesi",
+        "lat": 37.0758,
+        "lon": 37.3861,
+        "imageUrl": "file:///android_asset/places/27_1.jpg"
+      },
+      {
+        "name": "Gaziantep Kalesi ve Bakırcılar Çarşısı",
+        "lat": 37.0664,
+        "lon": 37.3833,
+        "imageUrl": "file:///android_asset/places/27_2.jpg"
+      },
+      {
+        "name": "Rumkale",
+        "lat": 37.2714,
+        "lon": 37.8378,
+        "imageUrl": "file:///android_asset/places/27_3.jpg"
+      }
     ]
   },
   {
@@ -418,14 +733,24 @@
     "name": "Giresun",
     "region": "Karadeniz",
     "category": "Doğa",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Giresun_Island.jpg/640px-Giresun_Island.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Giresun_-_panoramio.jpg/960px-Giresun_-_panoramio.jpg",
     "lat": 40.9128,
     "lon": 38.3895,
     "avgHotelCost": 1350.0,
     "avgFoodCost": 500.0,
     "popularPlaces": [
-      {"name": "Giresun Adası", "lat": 40.9289, "lon": 38.4361, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Giresun_Island.jpg/640px-Giresun_Island.jpg"},
-      {"name": "Kümbet Yaylası", "lat": 40.5586, "lon": 38.4375, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Giresun_Island.jpg/640px-Giresun_Island.jpg"}
+      {
+        "name": "Giresun Adası",
+        "lat": 40.9289,
+        "lon": 38.4361,
+        "imageUrl": "file:///android_asset/places/28_1.jpg"
+      },
+      {
+        "name": "Kümbet Yaylası",
+        "lat": 40.5586,
+        "lon": 38.4375,
+        "imageUrl": "file:///android_asset/places/28_2.jpg"
+      }
     ]
   },
   {
@@ -433,14 +758,24 @@
     "name": "Gümüşhane",
     "region": "Karadeniz",
     "category": "Doğa",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Karaca_Cave.jpg/640px-Karaca_Cave.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/29800_Zigana-Torul-G%C3%BCm%C3%BC%C5%9Fhane%2C_Turkey_-_panoramio.jpg/250px-29800_Zigana-Torul-G%C3%BCm%C3%BC%C5%9Fhane%2C_Turkey_-_panoramio.jpg",
     "lat": 40.4603,
     "lon": 39.4814,
     "avgHotelCost": 1150.0,
     "avgFoodCost": 450.0,
     "popularPlaces": [
-      {"name": "Karaca Mağarası", "lat": 40.5442, "lon": 39.4028, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Karaca_Cave.jpg/640px-Karaca_Cave.jpg"},
-      {"name": "Limni Gölü Tabiat Parkı", "lat": 40.6514, "lon": 39.4083, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Karaca_Cave.jpg/640px-Karaca_Cave.jpg"}
+      {
+        "name": "Karaca Mağarası",
+        "lat": 40.5442,
+        "lon": 39.4028,
+        "imageUrl": "file:///android_asset/places/29_1.jpg"
+      },
+      {
+        "name": "Limni Gölü Tabiat Parkı",
+        "lat": 40.6514,
+        "lon": 39.4083,
+        "imageUrl": "file:///android_asset/places/29_2.jpg"
+      }
     ]
   },
   {
@@ -448,14 +783,24 @@
     "name": "Hakkari",
     "region": "Doğu Anadolu",
     "category": "Doğa",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Cilo_Mountains.jpg/640px-Cilo_Mountains.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Hakkari.jpg/960px-Hakkari.jpg",
     "lat": 37.5744,
     "lon": 43.7408,
     "avgHotelCost": 1100.0,
     "avgFoodCost": 450.0,
     "popularPlaces": [
-      {"name": "Cilo Sat Gölleri", "lat": 37.3358, "lon": 44.2297, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Cilo_Mountains.jpg/640px-Cilo_Mountains.jpg"},
-      {"name": "Berçelan Yaylası", "lat": 37.6500, "lon": 43.7500, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Cilo_Mountains.jpg/640px-Cilo_Mountains.jpg"}
+      {
+        "name": "Cilo Sat Gölleri",
+        "lat": 37.3358,
+        "lon": 44.2297,
+        "imageUrl": "file:///android_asset/places/30_1.jpg"
+      },
+      {
+        "name": "Berçelan Yaylası",
+        "lat": 37.65,
+        "lon": 43.75,
+        "imageUrl": "file:///android_asset/places/30_2.jpg"
+      }
     ]
   },
   {
@@ -463,14 +808,24 @@
     "name": "Hatay",
     "region": "Akdeniz",
     "category": "Gastronomi",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Titus_Tunnel_Hatay.jpg/640px-Titus_Tunnel_Hatay.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/ChurchSaintPeterAntakya.jpg/500px-ChurchSaintPeterAntakya.jpg",
     "lat": 36.2028,
     "lon": 36.1604,
     "avgHotelCost": 1400.0,
     "avgFoodCost": 650.0,
     "popularPlaces": [
-      {"name": "Titus Tüneli", "lat": 36.1225, "lon": 35.9219, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Titus_Tunnel_Hatay.jpg/640px-Titus_Tunnel_Hatay.jpg"},
-      {"name": "St. Pierre Kilisesi", "lat": 36.2092, "lon": 36.1783, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Titus_Tunnel_Hatay.jpg/640px-Titus_Tunnel_Hatay.jpg"}
+      {
+        "name": "Titus Tüneli",
+        "lat": 36.1225,
+        "lon": 35.9219,
+        "imageUrl": "file:///android_asset/places/31_1.jpg"
+      },
+      {
+        "name": "St. Pierre Kilisesi",
+        "lat": 36.2092,
+        "lon": 36.1783,
+        "imageUrl": "file:///android_asset/places/31_2.jpg"
+      }
     ]
   },
   {
@@ -478,14 +833,24 @@
     "name": "Isparta",
     "region": "Akdeniz",
     "category": "Doğa",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Lake_Egirdir.jpg/640px-Lake_Egirdir.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/GulcuMahallesi.jpg/500px-GulcuMahallesi.jpg",
     "lat": 37.7648,
     "lon": 30.5566,
     "avgHotelCost": 1350.0,
     "avgFoodCost": 500.0,
     "popularPlaces": [
-      {"name": "Eğirdir Gölü", "lat": 37.8758, "lon": 30.8511, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Lake_Egirdir.jpg/640px-Lake_Egirdir.jpg"},
-      {"name": "Kuyucak Lavanta Bahçeleri", "lat": 37.8686, "lon": 30.2647, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Lake_Egirdir.jpg/640px-Lake_Egirdir.jpg"}
+      {
+        "name": "Eğirdir Gölü",
+        "lat": 37.8758,
+        "lon": 30.8511,
+        "imageUrl": "file:///android_asset/places/32_1.jpg"
+      },
+      {
+        "name": "Kuyucak Lavanta Bahçeleri",
+        "lat": 37.8686,
+        "lon": 30.2647,
+        "imageUrl": "file:///android_asset/places/32_2.jpg"
+      }
     ]
   },
   {
@@ -493,14 +858,24 @@
     "name": "Mersin",
     "region": "Akdeniz",
     "category": "Deniz",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Kizkalesi_Mersin.jpg/640px-Kizkalesi_Mersin.jpg",
-    "lat": 36.8000,
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Korykos_-_K%C4%B1zkalesi.jpg/960px-Korykos_-_K%C4%B1zkalesi.jpg",
+    "lat": 36.8,
     "lon": 34.6333,
     "avgHotelCost": 1600.0,
     "avgFoodCost": 600.0,
     "popularPlaces": [
-      {"name": "Kızkalesi", "lat": 36.4567, "lon": 34.1483, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Kizkalesi_Mersin.jpg/640px-Kizkalesi_Mersin.jpg"},
-      {"name": "Cennet ve Cehennem Obrukları", "lat": 36.4525, "lon": 34.1058, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Kizkalesi_Mersin.jpg/640px-Kizkalesi_Mersin.jpg"}
+      {
+        "name": "Kızkalesi",
+        "lat": 36.4567,
+        "lon": 34.1483,
+        "imageUrl": "file:///android_asset/places/33_1.jpg"
+      },
+      {
+        "name": "Cennet ve Cehennem Obrukları",
+        "lat": 36.4525,
+        "lon": 34.1058,
+        "imageUrl": "file:///android_asset/places/33_2.jpg"
+      }
     ]
   },
   {
@@ -508,15 +883,30 @@
     "name": "İstanbul",
     "region": "Marmara",
     "category": "Kültür",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Hagia_Sophia_Mars_2013.jpg/640px-Hagia_Sophia_Mars_2013.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Bosphorus_Bridge_%28235499411%29.jpeg/500px-Bosphorus_Bridge_%28235499411%29.jpeg",
     "lat": 41.0082,
     "lon": 28.9784,
     "avgHotelCost": 2800.0,
     "avgFoodCost": 950.0,
     "popularPlaces": [
-      {"name": "Ayasofya", "lat": 41.0086, "lon": 28.9802, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Hagia_Sophia_Mars_2013.jpg/640px-Hagia_Sophia_Mars_2013.jpg"},
-      {"name": "Galata Kulesi", "lat": 41.0256, "lon": 28.9741, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Galata_Tower.jpg/640px-Galata_Tower.jpg"},
-      {"name": "Topkapı Sarayı", "lat": 41.0115, "lon": 28.9834, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Topkapi_Palace.jpg/640px-Topkapi_Palace.jpg"}
+      {
+        "name": "Ayasofya",
+        "lat": 41.0086,
+        "lon": 28.9802,
+        "imageUrl": "file:///android_asset/places/34_1.jpg"
+      },
+      {
+        "name": "Galata Kulesi",
+        "lat": 41.0256,
+        "lon": 28.9741,
+        "imageUrl": "file:///android_asset/places/34_2.jpg"
+      },
+      {
+        "name": "Topkapı Sarayı",
+        "lat": 41.0115,
+        "lon": 28.9834,
+        "imageUrl": "file:///android_asset/places/34_3.jpg"
+      }
     ]
   },
   {
@@ -524,15 +914,30 @@
     "name": "İzmir",
     "region": "Ege",
     "category": "Deniz",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Izmir_Clock_Tower.jpg/640px-Izmir_Clock_Tower.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/A_panoramic_view_of_the_Alsancak_quarter_in_Izmir.jpg/500px-A_panoramic_view_of_the_Alsancak_quarter_in_Izmir.jpg",
     "lat": 38.4237,
     "lon": 27.1428,
     "avgHotelCost": 2200.0,
     "avgFoodCost": 800.0,
     "popularPlaces": [
-      {"name": "Efes Antik Kenti", "lat": 37.9394, "lon": 27.3414, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Ephesus_Celsus_Library.jpg/640px-Ephesus_Celsus_Library.jpg"},
-      {"name": "Saat Kulesi ve Konak Meydanı", "lat": 38.4189, "lon": 27.1287, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Izmir_Clock_Tower.jpg/640px-Izmir_Clock_Tower.jpg"},
-      {"name": "Alaçatı", "lat": 38.2856, "lon": 26.3772, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Alacati_Cesme.jpg/640px-Alacati_Cesme.jpg"}
+      {
+        "name": "Efes Antik Kenti",
+        "lat": 37.9394,
+        "lon": 27.3414,
+        "imageUrl": "file:///android_asset/places/35_1.jpg"
+      },
+      {
+        "name": "Saat Kulesi ve Konak Meydanı",
+        "lat": 38.4189,
+        "lon": 27.1287,
+        "imageUrl": "file:///android_asset/places/35_2.jpg"
+      },
+      {
+        "name": "Alaçatı",
+        "lat": 38.2856,
+        "lon": 26.3772,
+        "imageUrl": "file:///android_asset/places/35_3.jpg"
+      }
     ]
   },
   {
@@ -540,15 +945,30 @@
     "name": "Kars",
     "region": "Doğu Anadolu",
     "category": "Kültür",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Ani_Ruins_Kars.jpg/640px-Ani_Ruins_Kars.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Kars.jpg/500px-Kars.jpg",
     "lat": 40.6013,
     "lon": 43.0975,
     "avgHotelCost": 1600.0,
     "avgFoodCost": 580.0,
     "popularPlaces": [
-      {"name": "Ani Harabeleri", "lat": 40.5075, "lon": 43.5728, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Ani_Ruins_Kars.jpg/640px-Ani_Ruins_Kars.jpg"},
-      {"name": "Çıldır Gölü", "lat": 41.0431, "lon": 43.2572, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Lake_Cildir.jpg/640px-Lake_Cildir.jpg"},
-      {"name": "Kars Kalesi", "lat": 40.6144, "lon": 43.0928, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Ani_Ruins_Kars.jpg/640px-Ani_Ruins_Kars.jpg"}
+      {
+        "name": "Ani Harabeleri",
+        "lat": 40.5075,
+        "lon": 43.5728,
+        "imageUrl": "file:///android_asset/places/36_1.jpg"
+      },
+      {
+        "name": "Çıldır Gölü",
+        "lat": 41.0431,
+        "lon": 43.2572,
+        "imageUrl": "file:///android_asset/places/36_2.jpg"
+      },
+      {
+        "name": "Kars Kalesi",
+        "lat": 40.6144,
+        "lon": 43.0928,
+        "imageUrl": "file:///android_asset/places/36_3.jpg"
+      }
     ]
   },
   {
@@ -556,14 +976,24 @@
     "name": "Kastamonu",
     "region": "Karadeniz",
     "category": "Doğa",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Valla_Canyon.jpg/640px-Valla_Canyon.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Kaleden_Cumhuriyet_Meydan%C4%B1_ve_%C3%87evresi.JPG/500px-Kaleden_Cumhuriyet_Meydan%C4%B1_ve_%C3%87evresi.JPG",
     "lat": 41.3887,
     "lon": 33.7827,
     "avgHotelCost": 1350.0,
     "avgFoodCost": 500.0,
     "popularPlaces": [
-      {"name": "Valla Kanyonu", "lat": 41.7019, "lon": 33.1539, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Valla_Canyon.jpg/640px-Valla_Canyon.jpg"},
-      {"name": "Ilıca Şelalesi", "lat": 41.6494, "lon": 33.1325, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Valla_Canyon.jpg/640px-Valla_Canyon.jpg"}
+      {
+        "name": "Valla Kanyonu",
+        "lat": 41.7019,
+        "lon": 33.1539,
+        "imageUrl": "file:///android_asset/places/37_1.jpg"
+      },
+      {
+        "name": "Ilıca Şelalesi",
+        "lat": 41.6494,
+        "lon": 33.1325,
+        "imageUrl": "file:///android_asset/places/37_2.jpg"
+      }
     ]
   },
   {
@@ -571,14 +1001,24 @@
     "name": "Kayseri",
     "region": "İç Anadolu",
     "category": "Gastronomi",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Mount_Erciyes.jpg/640px-Mount_Erciyes.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Fortress_of_Kayseri_01.jpg/960px-Fortress_of_Kayseri_01.jpg",
     "lat": 38.7312,
     "lon": 35.4787,
     "avgHotelCost": 1650.0,
     "avgFoodCost": 620.0,
     "popularPlaces": [
-      {"name": "Erciyes Kayak Merkezi", "lat": 38.5453, "lon": 35.5336, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Mount_Erciyes.jpg/640px-Mount_Erciyes.jpg"},
-      {"name": "Kayseri Kalesi", "lat": 38.7211, "lon": 35.4892, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Mount_Erciyes.jpg/640px-Mount_Erciyes.jpg"}
+      {
+        "name": "Erciyes Kayak Merkezi",
+        "lat": 38.5453,
+        "lon": 35.5336,
+        "imageUrl": "file:///android_asset/places/38_1.jpg"
+      },
+      {
+        "name": "Kayseri Kalesi",
+        "lat": 38.7211,
+        "lon": 35.4892,
+        "imageUrl": "file:///android_asset/places/38_2.jpg"
+      }
     ]
   },
   {
@@ -586,14 +1026,24 @@
     "name": "Kırklareli",
     "region": "Marmara",
     "category": "Doğa",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Igneada_Longoz.jpg/640px-Igneada_Longoz.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/K%C4%B1rklareli_5195.jpg/960px-K%C4%B1rklareli_5195.jpg",
     "lat": 41.7333,
     "lon": 27.2167,
     "avgHotelCost": 1450.0,
     "avgFoodCost": 520.0,
     "popularPlaces": [
-      {"name": "İğneada Longoz Ormanları", "lat": 41.8694, "lon": 27.9789, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Igneada_Longoz.jpg/640px-Igneada_Longoz.jpg"},
-      {"name": "Dupnisa Mağarası", "lat": 41.8414, "lon": 27.5567, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Igneada_Longoz.jpg/640px-Igneada_Longoz.jpg"}
+      {
+        "name": "İğneada Longoz Ormanları",
+        "lat": 41.8694,
+        "lon": 27.9789,
+        "imageUrl": "file:///android_asset/places/39_1.jpg"
+      },
+      {
+        "name": "Dupnisa Mağarası",
+        "lat": 41.8414,
+        "lon": 27.5567,
+        "imageUrl": "file:///android_asset/places/39_2.jpg"
+      }
     ]
   },
   {
@@ -601,14 +1051,24 @@
     "name": "Kırşehir",
     "region": "İç Anadolu",
     "category": "Kültür",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Cacabey_Medrese.jpg/640px-Cacabey_Medrese.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Kircenter.jpg/960px-Kircenter.jpg",
     "lat": 39.1425,
     "lon": 34.1709,
     "avgHotelCost": 1150.0,
     "avgFoodCost": 450.0,
     "popularPlaces": [
-      {"name": "Cacabey Gökbilim Medresesi", "lat": 39.1456, "lon": 34.1603, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Cacabey_Medrese.jpg/640px-Cacabey_Medrese.jpg"},
-      {"name": "Ahi Evran Külliyesi", "lat": 39.1489, "lon": 34.1628, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Cacabey_Medrese.jpg/640px-Cacabey_Medrese.jpg"}
+      {
+        "name": "Cacabey Gökbilim Medresesi",
+        "lat": 39.1456,
+        "lon": 34.1603,
+        "imageUrl": "file:///android_asset/places/40_1.jpg"
+      },
+      {
+        "name": "Ahi Evran Külliyesi",
+        "lat": 39.1489,
+        "lon": 34.1628,
+        "imageUrl": "file:///android_asset/places/40_2.jpg"
+      }
     ]
   },
   {
@@ -616,14 +1076,24 @@
     "name": "Kocaeli",
     "region": "Marmara",
     "category": "Doğa",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Ormanya_Kocaeli.jpg/640px-Ormanya_Kocaeli.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Izmit_genel.jpg/250px-Izmit_genel.jpg",
     "lat": 40.7654,
     "lon": 29.9408,
     "avgHotelCost": 1700.0,
     "avgFoodCost": 620.0,
     "popularPlaces": [
-      {"name": "Ormanya Doğal Yaşam Parkı", "lat": 40.7136, "lon": 30.1156, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Ormanya_Kocaeli.jpg/640px-Ormanya_Kocaeli.jpg"},
-      {"name": "Kartepe Kayak Merkezi", "lat": 40.6542, "lon": 30.1061, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Ormanya_Kocaeli.jpg/640px-Ormanya_Kocaeli.jpg"}
+      {
+        "name": "Ormanya Doğal Yaşam Parkı",
+        "lat": 40.7136,
+        "lon": 30.1156,
+        "imageUrl": "file:///android_asset/places/41_1.jpg"
+      },
+      {
+        "name": "Kartepe Kayak Merkezi",
+        "lat": 40.6542,
+        "lon": 30.1061,
+        "imageUrl": "file:///android_asset/places/41_2.jpg"
+      }
     ]
   },
   {
@@ -631,15 +1101,30 @@
     "name": "Konya",
     "region": "İç Anadolu",
     "category": "Kültür",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Mevlana_Museum_Konya.jpg/640px-Mevlana_Museum_Konya.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/A_view_of_Avenue_Nal%C3%A7ac%C4%B1_in_Konya.jpg/960px-A_view_of_Avenue_Nal%C3%A7ac%C4%B1_in_Konya.jpg",
     "lat": 37.8746,
     "lon": 32.4932,
     "avgHotelCost": 1550.0,
     "avgFoodCost": 580.0,
     "popularPlaces": [
-      {"name": "Mevlana Müzesi", "lat": 37.8707, "lon": 32.5050, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Mevlana_Museum_Konya.jpg/640px-Mevlana_Museum_Konya.jpg"},
-      {"name": "Çatalhöyük Neolitik Kenti", "lat": 37.6675, "lon": 32.8283, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Mevlana_Museum_Konya.jpg/640px-Mevlana_Museum_Konya.jpg"},
-      {"name": "Sille Köyü", "lat": 37.9267, "lon": 32.4214, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Mevlana_Museum_Konya.jpg/640px-Mevlana_Museum_Konya.jpg"}
+      {
+        "name": "Mevlana Müzesi",
+        "lat": 37.8707,
+        "lon": 32.505,
+        "imageUrl": "file:///android_asset/places/42_1.jpg"
+      },
+      {
+        "name": "Çatalhöyük Neolitik Kenti",
+        "lat": 37.6675,
+        "lon": 32.8283,
+        "imageUrl": "file:///android_asset/places/42_2.jpg"
+      },
+      {
+        "name": "Sille Köyü",
+        "lat": 37.9267,
+        "lon": 32.4214,
+        "imageUrl": "file:///android_asset/places/42_3.jpg"
+      }
     ]
   },
   {
@@ -647,14 +1132,24 @@
     "name": "Kütahya",
     "region": "Ege",
     "category": "Kültür",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Aizanoi_Temple.jpg/640px-Aizanoi_Temple.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/K%C3%BCtahya_hisar-%C3%BC%C3%A7ler_tepesinden.jpg/960px-K%C3%BCtahya_hisar-%C3%BC%C3%A7ler_tepesinden.jpg",
     "lat": 39.4167,
     "lon": 29.9833,
     "avgHotelCost": 1300.0,
     "avgFoodCost": 480.0,
     "popularPlaces": [
-      {"name": "Aizanoi Antik Kenti", "lat": 39.2006, "lon": 29.6122, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Aizanoi_Temple.jpg/640px-Aizanoi_Temple.jpg"},
-      {"name": "Kütahya Çini Müzesi", "lat": 39.4203, "lon": 29.9781, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Aizanoi_Temple.jpg/640px-Aizanoi_Temple.jpg"}
+      {
+        "name": "Aizanoi Antik Kenti",
+        "lat": 39.2006,
+        "lon": 29.6122,
+        "imageUrl": "file:///android_asset/places/43_1.jpg"
+      },
+      {
+        "name": "Kütahya Çini Müzesi",
+        "lat": 39.4203,
+        "lon": 29.9781,
+        "imageUrl": "file:///android_asset/places/43_2.jpg"
+      }
     ]
   },
   {
@@ -662,14 +1157,24 @@
     "name": "Malatya",
     "region": "Doğu Anadolu",
     "category": "Gastronomi",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Levent_Valley_Malatya.jpg/640px-Levent_Valley_Malatya.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Turgut_%C3%96zal_Tabiat_Park%C4%B1_G%C3%B6l.jpg/960px-Turgut_%C3%96zal_Tabiat_Park%C4%B1_G%C3%B6l.jpg",
     "lat": 38.3552,
     "lon": 38.3095,
     "avgHotelCost": 1300.0,
     "avgFoodCost": 520.0,
     "popularPlaces": [
-      {"name": "Aslantepe Höyüğü", "lat": 38.3819, "lon": 38.3611, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Levent_Valley_Malatya.jpg/640px-Levent_Valley_Malatya.jpg"},
-      {"name": "Levent Vadisi", "lat": 38.4044, "lon": 37.9169, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Levent_Valley_Malatya.jpg/640px-Levent_Valley_Malatya.jpg"}
+      {
+        "name": "Aslantepe Höyüğü",
+        "lat": 38.3819,
+        "lon": 38.3611,
+        "imageUrl": "file:///android_asset/places/44_1.jpg"
+      },
+      {
+        "name": "Levent Vadisi",
+        "lat": 38.4044,
+        "lon": 37.9169,
+        "imageUrl": "file:///android_asset/places/44_2.jpg"
+      }
     ]
   },
   {
@@ -677,14 +1182,24 @@
     "name": "Manisa",
     "region": "Ege",
     "category": "Kültür",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Sardis_Manisa.jpg/640px-Sardis_Manisa.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Manisa_Muradiye_Camii_Muradiye_Camii_side_to_southwest_6124.jpg/500px-Manisa_Muradiye_Camii_Muradiye_Camii_side_to_southwest_6124.jpg",
     "lat": 38.6191,
     "lon": 27.4289,
     "avgHotelCost": 1400.0,
     "avgFoodCost": 520.0,
     "popularPlaces": [
-      {"name": "Spil Dağı Milli Parkı", "lat": 38.5567, "lon": 27.4419, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Sardis_Manisa.jpg/640px-Sardis_Manisa.jpg"},
-      {"name": "Sardes Antik Kenti", "lat": 38.4883, "lon": 28.0403, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Sardis_Manisa.jpg/640px-Sardis_Manisa.jpg"}
+      {
+        "name": "Spil Dağı Milli Parkı",
+        "lat": 38.5567,
+        "lon": 27.4419,
+        "imageUrl": "file:///android_asset/places/45_1.jpg"
+      },
+      {
+        "name": "Sardes Antik Kenti",
+        "lat": 38.4883,
+        "lon": 28.0403,
+        "imageUrl": "file:///android_asset/places/45_2.jpg"
+      }
     ]
   },
   {
@@ -692,14 +1207,24 @@
     "name": "Kahramanmaraş",
     "region": "Akdeniz",
     "category": "Gastronomi",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Kahramanmaras_Castle.jpg/640px-Kahramanmaras_Castle.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Kahramanmara%C5%9F_city_center.jpg/250px-Kahramanmara%C5%9F_city_center.jpg",
     "lat": 37.5858,
     "lon": 36.9371,
     "avgHotelCost": 1350.0,
     "avgFoodCost": 550.0,
     "popularPlaces": [
-      {"name": "Başkonuş Yaylası", "lat": 37.5653, "lon": 36.5789, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Kahramanmaras_Castle.jpg/640px-Kahramanmaras_Castle.jpg"},
-      {"name": "Tarihi Kapalı Çarşı", "lat": 37.5831, "lon": 36.9256, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Kahramanmaras_Castle.jpg/640px-Kahramanmaras_Castle.jpg"}
+      {
+        "name": "Başkonuş Yaylası",
+        "lat": 37.5653,
+        "lon": 36.5789,
+        "imageUrl": "file:///android_asset/places/46_1.jpg"
+      },
+      {
+        "name": "Tarihi Kapalı Çarşı",
+        "lat": 37.5831,
+        "lon": 36.9256,
+        "imageUrl": "file:///android_asset/places/46_2.jpg"
+      }
     ]
   },
   {
@@ -707,15 +1232,30 @@
     "name": "Mardin",
     "region": "Güneydoğu Anadolu",
     "category": "Kültür",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Old_Mardin.jpg/640px-Old_Mardin.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Mardin_Teras.jpg/500px-Mardin_Teras.jpg",
     "lat": 37.3212,
     "lon": 40.7245,
     "avgHotelCost": 1950.0,
     "avgFoodCost": 680.0,
     "popularPlaces": [
-      {"name": "Eski Mardin ve Zinciriye Medresesi", "lat": 37.3131, "lon": 40.7358, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Old_Mardin.jpg/640px-Old_Mardin.jpg"},
-      {"name": "Dara Antik Kenti", "lat": 37.1778, "lon": 40.9547, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Dara_Mesopotamia.jpg/640px-Dara_Mesopotamia.jpg"},
-      {"name": "Deyrulzafaran Manastırı", "lat": 37.2958, "lon": 40.7856, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Old_Mardin.jpg/640px-Old_Mardin.jpg"}
+      {
+        "name": "Eski Mardin ve Zinciriye Medresesi",
+        "lat": 37.3131,
+        "lon": 40.7358,
+        "imageUrl": "file:///android_asset/places/47_1.jpg"
+      },
+      {
+        "name": "Dara Antik Kenti",
+        "lat": 37.1778,
+        "lon": 40.9547,
+        "imageUrl": "file:///android_asset/places/47_2.jpg"
+      },
+      {
+        "name": "Deyrulzafaran Manastırı",
+        "lat": 37.2958,
+        "lon": 40.7856,
+        "imageUrl": "file:///android_asset/places/47_3.jpg"
+      }
     ]
   },
   {
@@ -723,15 +1263,30 @@
     "name": "Muğla",
     "region": "Ege",
     "category": "Deniz",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Oludeniz_Fethiye.jpg/640px-Oludeniz_Fethiye.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Oldstreet_Mugla_Turkey.jpg/500px-Oldstreet_Mugla_Turkey.jpg",
     "lat": 37.2153,
     "lon": 28.3636,
     "avgHotelCost": 2650.0,
     "avgFoodCost": 900.0,
     "popularPlaces": [
-      {"name": "Ölüdeniz", "lat": 36.5494, "lon": 29.1153, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Oludeniz_Fethiye.jpg/640px-Oludeniz_Fethiye.jpg"},
-      {"name": "Bodrum Kalesi", "lat": 37.0318, "lon": 27.4294, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Bodrum_Castle.jpg/640px-Bodrum_Castle.jpg"},
-      {"name": "Akyaka Azmak Nehri", "lat": 37.0542, "lon": 28.3278, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Oludeniz_Fethiye.jpg/640px-Oludeniz_Fethiye.jpg"}
+      {
+        "name": "Ölüdeniz",
+        "lat": 36.5494,
+        "lon": 29.1153,
+        "imageUrl": "file:///android_asset/places/48_1.jpg"
+      },
+      {
+        "name": "Bodrum Kalesi",
+        "lat": 37.0318,
+        "lon": 27.4294,
+        "imageUrl": "file:///android_asset/places/48_2.jpg"
+      },
+      {
+        "name": "Akyaka Azmak Nehri",
+        "lat": 37.0542,
+        "lon": 28.3278,
+        "imageUrl": "file:///android_asset/places/48_3.jpg"
+      }
     ]
   },
   {
@@ -739,14 +1294,24 @@
     "name": "Muş",
     "region": "Doğu Anadolu",
     "category": "Kültür",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Murat_Bridge_Mus.jpg/640px-Murat_Bridge_Mus.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Mush_1213.jpg/250px-Mush_1213.jpg",
     "lat": 38.7432,
     "lon": 41.5064,
     "avgHotelCost": 1100.0,
     "avgFoodCost": 450.0,
     "popularPlaces": [
-      {"name": "Tarihi Murat Köprüsü", "lat": 38.8075, "lon": 41.5525, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Murat_Bridge_Mus.jpg/640px-Murat_Bridge_Mus.jpg"},
-      {"name": "Malazgirt Kalesi", "lat": 39.1467, "lon": 42.5364, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Murat_Bridge_Mus.jpg/640px-Murat_Bridge_Mus.jpg"}
+      {
+        "name": "Tarihi Murat Köprüsü",
+        "lat": 38.8075,
+        "lon": 41.5525,
+        "imageUrl": "file:///android_asset/places/49_1.jpg"
+      },
+      {
+        "name": "Malazgirt Kalesi",
+        "lat": 39.1467,
+        "lon": 42.5364,
+        "imageUrl": "file:///android_asset/places/49_2.jpg"
+      }
     ]
   },
   {
@@ -754,15 +1319,30 @@
     "name": "Nevşehir",
     "region": "İç Anadolu",
     "category": "Kültür",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Cappadocia_Balloons.jpg/640px-Cappadocia_Balloons.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Nevsehirpanorama.jpg/500px-Nevsehirpanorama.jpg",
     "lat": 38.6244,
     "lon": 34.7239,
     "avgHotelCost": 2400.0,
     "avgFoodCost": 800.0,
     "popularPlaces": [
-      {"name": "Göreme Açık Hava Müzesi", "lat": 38.6406, "lon": 34.8447, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Cappadocia_Balloons.jpg/640px-Cappadocia_Balloons.jpg"},
-      {"name": "Uçhisar Kalesi", "lat": 38.6306, "lon": 34.8053, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Uchisar_Castle.jpg/640px-Uchisar_Castle.jpg"},
-      {"name": "Derinkuyu Yeraltı Şehri", "lat": 38.3736, "lon": 34.7350, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Cappadocia_Balloons.jpg/640px-Cappadocia_Balloons.jpg"}
+      {
+        "name": "Göreme Açık Hava Müzesi",
+        "lat": 38.6406,
+        "lon": 34.8447,
+        "imageUrl": "file:///android_asset/places/50_1.jpg"
+      },
+      {
+        "name": "Uçhisar Kalesi",
+        "lat": 38.6306,
+        "lon": 34.8053,
+        "imageUrl": "file:///android_asset/places/50_2.jpg"
+      },
+      {
+        "name": "Derinkuyu Yeraltı Şehri",
+        "lat": 38.3736,
+        "lon": 34.735,
+        "imageUrl": "file:///android_asset/places/50_3.jpg"
+      }
     ]
   },
   {
@@ -770,14 +1350,24 @@
     "name": "Niğde",
     "region": "İç Anadolu",
     "category": "Doğa",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Aladaglar_National_Park.jpg/640px-Aladaglar_National_Park.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Nigde_Kale_1228.jpg/330px-Nigde_Kale_1228.jpg",
     "lat": 37.9667,
     "lon": 34.6833,
     "avgHotelCost": 1200.0,
     "avgFoodCost": 460.0,
     "popularPlaces": [
-      {"name": "Aladağlar Milli Parkı", "lat": 37.8261, "lon": 35.1583, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Aladaglar_National_Park.jpg/640px-Aladaglar_National_Park.jpg"},
-      {"name": "Gümüşler Manastırı", "lat": 37.9975, "lon": 34.7736, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Aladaglar_National_Park.jpg/640px-Aladaglar_National_Park.jpg"}
+      {
+        "name": "Aladağlar Milli Parkı",
+        "lat": 37.8261,
+        "lon": 35.1583,
+        "imageUrl": "file:///android_asset/places/51_1.jpg"
+      },
+      {
+        "name": "Gümüşler Manastırı",
+        "lat": 37.9975,
+        "lon": 34.7736,
+        "imageUrl": "file:///android_asset/places/51_2.jpg"
+      }
     ]
   },
   {
@@ -785,14 +1375,24 @@
     "name": "Ordu",
     "region": "Karadeniz",
     "category": "Doğa",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Ordu_Boztepe.jpg/640px-Ordu_Boztepe.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Ordu%2C_Turkey.JPG/500px-Ordu%2C_Turkey.JPG",
     "lat": 40.9839,
     "lon": 37.8764,
     "avgHotelCost": 1500.0,
     "avgFoodCost": 550.0,
     "popularPlaces": [
-      {"name": "Boztepe Teleferik", "lat": 40.9908, "lon": 37.8686, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Ordu_Boztepe.jpg/640px-Ordu_Boztepe.jpg"},
-      {"name": "Perşembe Yaylası", "lat": 40.6258, "lon": 37.7689, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Ordu_Boztepe.jpg/640px-Ordu_Boztepe.jpg"}
+      {
+        "name": "Boztepe Teleferik",
+        "lat": 40.9908,
+        "lon": 37.8686,
+        "imageUrl": "file:///android_asset/places/52_1.jpg"
+      },
+      {
+        "name": "Perşembe Yaylası",
+        "lat": 40.6258,
+        "lon": 37.7689,
+        "imageUrl": "file:///android_asset/places/52_2.jpg"
+      }
     ]
   },
   {
@@ -800,15 +1400,30 @@
     "name": "Rize",
     "region": "Karadeniz",
     "category": "Doğa",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Ayder_Plateau.jpg/640px-Ayder_Plateau.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/ArchBridgeOverFirtinaDeresi%40Rize-Turkey-1.JPG/960px-ArchBridgeOverFirtinaDeresi%40Rize-Turkey-1.JPG",
     "lat": 41.0201,
     "lon": 40.5234,
     "avgHotelCost": 1850.0,
     "avgFoodCost": 600.0,
     "popularPlaces": [
-      {"name": "Ayder Yaylası", "lat": 40.9531, "lon": 41.1028, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Ayder_Plateau.jpg/640px-Ayder_Plateau.jpg"},
-      {"name": "Zilkale", "lat": 40.9247, "lon": 40.9553, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Zilkale_Rize.jpg/640px-Zilkale_Rize.jpg"},
-      {"name": "Pokut Yaylası", "lat": 40.9578, "lon": 41.0203, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Ayder_Plateau.jpg/640px-Ayder_Plateau.jpg"}
+      {
+        "name": "Ayder Yaylası",
+        "lat": 40.9531,
+        "lon": 41.1028,
+        "imageUrl": "file:///android_asset/places/53_1.jpg"
+      },
+      {
+        "name": "Zilkale",
+        "lat": 40.9247,
+        "lon": 40.9553,
+        "imageUrl": "file:///android_asset/places/53_2.jpg"
+      },
+      {
+        "name": "Pokut Yaylası",
+        "lat": 40.9578,
+        "lon": 41.0203,
+        "imageUrl": "file:///android_asset/places/53_3.jpg"
+      }
     ]
   },
   {
@@ -816,14 +1431,24 @@
     "name": "Sakarya",
     "region": "Marmara",
     "category": "Doğa",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Sapanca_Lake.jpg/640px-Sapanca_Lake.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Hisar_Tepesi%2C_Tarakl%C4%B1.jpg/960px-Hisar_Tepesi%2C_Tarakl%C4%B1.jpg",
     "lat": 40.7569,
     "lon": 30.3781,
     "avgHotelCost": 2000.0,
     "avgFoodCost": 650.0,
     "popularPlaces": [
-      {"name": "Sapanca Gölü", "lat": 40.7156, "lon": 30.2611, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Sapanca_Lake.jpg/640px-Sapanca_Lake.jpg"},
-      {"name": "Acarlar Longozu", "lat": 41.1233, "lon": 30.4875, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Sapanca_Lake.jpg/640px-Sapanca_Lake.jpg"}
+      {
+        "name": "Sapanca Gölü",
+        "lat": 40.7156,
+        "lon": 30.2611,
+        "imageUrl": "file:///android_asset/places/54_1.jpg"
+      },
+      {
+        "name": "Acarlar Longozu",
+        "lat": 41.1233,
+        "lon": 30.4875,
+        "imageUrl": "file:///android_asset/places/54_2.jpg"
+      }
     ]
   },
   {
@@ -831,15 +1456,30 @@
     "name": "Samsun",
     "region": "Karadeniz",
     "category": "Kültür",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Bandirma_VAPURU.jpg/640px-Bandirma_VAPURU.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Band%C4%B1rma_Vapuru_M%C3%BCzesi_ve_Mill%C3%AE_Kurtulu%C5%9F_An%C4%B1t%C4%B1_%282%29.JPG/250px-Band%C4%B1rma_Vapuru_M%C3%BCzesi_ve_Mill%C3%AE_Kurtulu%C5%9F_An%C4%B1t%C4%B1_%282%29.JPG",
     "lat": 41.2867,
-    "lon": 36.3300,
+    "lon": 36.33,
     "avgHotelCost": 1600.0,
     "avgFoodCost": 580.0,
     "popularPlaces": [
-      {"name": "Bandırma Vapuru Müzesi", "lat": 41.2708, "lon": 36.3742, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Bandirma_VAPURU.jpg/640px-Bandirma_VAPURU.jpg"},
-      {"name": "Amisos Tepesi", "lat": 41.3183, "lon": 36.3189, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Bandirma_VAPURU.jpg/640px-Bandirma_VAPURU.jpg"},
-      {"name": "Şahinkaya Kanyonu", "lat": 41.3831, "lon": 35.4244, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Bandirma_VAPURU.jpg/640px-Bandirma_VAPURU.jpg"}
+      {
+        "name": "Bandırma Vapuru Müzesi",
+        "lat": 41.2708,
+        "lon": 36.3742,
+        "imageUrl": "file:///android_asset/places/55_1.jpg"
+      },
+      {
+        "name": "Amisos Tepesi",
+        "lat": 41.3183,
+        "lon": 36.3189,
+        "imageUrl": "file:///android_asset/places/55_2.jpg"
+      },
+      {
+        "name": "Şahinkaya Kanyonu",
+        "lat": 41.3831,
+        "lon": 35.4244,
+        "imageUrl": "file:///android_asset/places/55_3.jpg"
+      }
     ]
   },
   {
@@ -847,14 +1487,24 @@
     "name": "Siirt",
     "region": "Güneydoğu Anadolu",
     "category": "Gastronomi",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Botan_Valley.jpg/640px-Botan_Valley.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/City_center.jpg/330px-City_center.jpg",
     "lat": 37.9333,
-    "lon": 41.9500,
+    "lon": 41.95,
     "avgHotelCost": 1150.0,
     "avgFoodCost": 480.0,
     "popularPlaces": [
-      {"name": "Botan Vadisi Milli Parkı", "lat": 37.8939, "lon": 42.0222, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Botan_Valley.jpg/640px-Botan_Valley.jpg"},
-      {"name": "Tillo Kale Üstü (Cam Seyir Terası)", "lat": 37.9478, "lon": 42.0117, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Botan_Valley.jpg/640px-Botan_Valley.jpg"}
+      {
+        "name": "Botan Vadisi Milli Parkı",
+        "lat": 37.8939,
+        "lon": 42.0222,
+        "imageUrl": "file:///android_asset/places/56_1.jpg"
+      },
+      {
+        "name": "Tillo Kale Üstü (Cam Seyir Terası)",
+        "lat": 37.9478,
+        "lon": 42.0117,
+        "imageUrl": "file:///android_asset/places/56_2.jpg"
+      }
     ]
   },
   {
@@ -862,14 +1512,24 @@
     "name": "Sinop",
     "region": "Karadeniz",
     "category": "Deniz",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Hamsilos_Bay.jpg/640px-Hamsilos_Bay.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Sinop_Overview_2009.JPG/500px-Sinop_Overview_2009.JPG",
     "lat": 42.0231,
     "lon": 35.1531,
     "avgHotelCost": 1500.0,
     "avgFoodCost": 550.0,
     "popularPlaces": [
-      {"name": "Tarihi Sinop Cezaevi", "lat": 42.0247, "lon": 35.1489, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Hamsilos_Bay.jpg/640px-Hamsilos_Bay.jpg"},
-      {"name": "Hamsilos Koyu", "lat": 42.0608, "lon": 35.0472, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Hamsilos_Bay.jpg/640px-Hamsilos_Bay.jpg"}
+      {
+        "name": "Tarihi Sinop Cezaevi",
+        "lat": 42.0247,
+        "lon": 35.1489,
+        "imageUrl": "file:///android_asset/places/57_1.jpg"
+      },
+      {
+        "name": "Hamsilos Koyu",
+        "lat": 42.0608,
+        "lon": 35.0472,
+        "imageUrl": "file:///android_asset/places/57_2.jpg"
+      }
     ]
   },
   {
@@ -877,14 +1537,24 @@
     "name": "Sivas",
     "region": "İç Anadolu",
     "category": "Kültür",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Divrigi_Great_Mosque.jpg/640px-Divrigi_Great_Mosque.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Sivas_Cumhuriyet_Meydan%C4%B1_in_2011_8145.jpg/330px-Sivas_Cumhuriyet_Meydan%C4%B1_in_2011_8145.jpg",
     "lat": 39.7477,
     "lon": 37.0179,
     "avgHotelCost": 1350.0,
     "avgFoodCost": 500.0,
     "popularPlaces": [
-      {"name": "Divriği Ulu Camii ve Darüşşifası", "lat": 39.3736, "lon": 38.1239, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Divrigi_Great_Mosque.jpg/640px-Divrigi_Great_Mosque.jpg"},
-      {"name": "Sivas Kongre Müzesi", "lat": 39.7492, "lon": 37.0147, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Divrigi_Great_Mosque.jpg/640px-Divrigi_Great_Mosque.jpg"}
+      {
+        "name": "Divriği Ulu Camii ve Darüşşifası",
+        "lat": 39.3736,
+        "lon": 38.1239,
+        "imageUrl": "file:///android_asset/places/58_1.jpg"
+      },
+      {
+        "name": "Sivas Kongre Müzesi",
+        "lat": 39.7492,
+        "lon": 37.0147,
+        "imageUrl": "file:///android_asset/places/58_2.jpg"
+      }
     ]
   },
   {
@@ -892,14 +1562,24 @@
     "name": "Tekirdağ",
     "region": "Marmara",
     "category": "Gastronomi",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Ucmakdere_Tekirdag.jpg/640px-Ucmakdere_Tekirdag.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Tekirda%C4%9F_Valilik.JPG/500px-Tekirda%C4%9F_Valilik.JPG",
     "lat": 40.9833,
     "lon": 27.5167,
     "avgHotelCost": 1500.0,
     "avgFoodCost": 580.0,
     "popularPlaces": [
-      {"name": "Uçmakdere", "lat": 40.7936, "lon": 27.3672, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Ucmakdere_Tekirdag.jpg/640px-Ucmakdere_Tekirdag.jpg"},
-      {"name": "Rakoczi Müzesi", "lat": 40.9781, "lon": 27.5131, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Ucmakdere_Tekirdag.jpg/640px-Ucmakdere_Tekirdag.jpg"}
+      {
+        "name": "Uçmakdere",
+        "lat": 40.7936,
+        "lon": 27.3672,
+        "imageUrl": "file:///android_asset/places/59_1.jpg"
+      },
+      {
+        "name": "Rakoczi Müzesi",
+        "lat": 40.9781,
+        "lon": 27.5131,
+        "imageUrl": "file:///android_asset/places/59_2.jpg"
+      }
     ]
   },
   {
@@ -907,14 +1587,24 @@
     "name": "Tokat",
     "region": "Karadeniz",
     "category": "Kültür",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Ballica_Cave.jpg/640px-Ballica_Cave.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Tokat_%C5%9Fehir_panoramas%C4%B1_2012.JPG/500px-Tokat_%C5%9Fehir_panoramas%C4%B1_2012.JPG",
     "lat": 40.3167,
-    "lon": 36.5500,
+    "lon": 36.55,
     "avgHotelCost": 1250.0,
     "avgFoodCost": 480.0,
     "popularPlaces": [
-      {"name": "Ballıca Mağarası", "lat": 40.2286, "lon": 36.3108, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Ballica_Cave.jpg/640px-Ballica_Cave.jpg"},
-      {"name": "Taşhan", "lat": 40.3156, "lon": 36.5536, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Ballica_Cave.jpg/640px-Ballica_Cave.jpg"}
+      {
+        "name": "Ballıca Mağarası",
+        "lat": 40.2286,
+        "lon": 36.3108,
+        "imageUrl": "file:///android_asset/places/60_1.jpg"
+      },
+      {
+        "name": "Taşhan",
+        "lat": 40.3156,
+        "lon": 36.5536,
+        "imageUrl": "file:///android_asset/places/60_2.jpg"
+      }
     ]
   },
   {
@@ -922,15 +1612,30 @@
     "name": "Trabzon",
     "region": "Karadeniz",
     "category": "Doğa",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Sumela_Monastery.jpg/640px-Sumela_Monastery.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Trebisonda%2C_ex-chiesa_della_panagia_Chrysokephalos%2C_oggi_moschea_fatih%2C_esterno_01.jpg/960px-Trebisonda%2C_ex-chiesa_della_panagia_Chrysokephalos%2C_oggi_moschea_fatih%2C_esterno_01.jpg",
     "lat": 41.0015,
     "lon": 39.7178,
     "avgHotelCost": 1850.0,
     "avgFoodCost": 650.0,
     "popularPlaces": [
-      {"name": "Sümela Manastırı", "lat": 40.6903, "lon": 39.6583, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Sumela_Monastery.jpg/640px-Sumela_Monastery.jpg"},
-      {"name": "Uzungöl", "lat": 40.6194, "lon": 40.2944, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Uzungol_Trabzon.jpg/640px-Uzungol_Trabzon.jpg"},
-      {"name": "Atatürk Köşkü", "lat": 40.9894, "lon": 39.6928, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Sumela_Monastery.jpg/640px-Sumela_Monastery.jpg"}
+      {
+        "name": "Sümela Manastırı",
+        "lat": 40.6903,
+        "lon": 39.6583,
+        "imageUrl": "file:///android_asset/places/61_1.jpg"
+      },
+      {
+        "name": "Uzungöl",
+        "lat": 40.6194,
+        "lon": 40.2944,
+        "imageUrl": "file:///android_asset/places/61_2.jpg"
+      },
+      {
+        "name": "Atatürk Köşkü",
+        "lat": 40.9894,
+        "lon": 39.6928,
+        "imageUrl": "file:///android_asset/places/61_3.jpg"
+      }
     ]
   },
   {
@@ -938,14 +1643,24 @@
     "name": "Tunceli",
     "region": "Doğu Anadolu",
     "category": "Doğa",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Munzur_Valley.jpg/640px-Munzur_Valley.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/D%C3%AArsim.jpg/250px-D%C3%AArsim.jpg",
     "lat": 39.1079,
     "lon": 39.5401,
     "avgHotelCost": 1200.0,
     "avgFoodCost": 460.0,
     "popularPlaces": [
-      {"name": "Munzur Vadisi Milli Parkı", "lat": 39.2869, "lon": 39.3547, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Munzur_Valley.jpg/640px-Munzur_Valley.jpg"},
-      {"name": "Ovacık Munzur Gözeleri", "lat": 39.3278, "lon": 39.0608, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Munzur_Valley.jpg/640px-Munzur_Valley.jpg"}
+      {
+        "name": "Munzur Vadisi Milli Parkı",
+        "lat": 39.2869,
+        "lon": 39.3547,
+        "imageUrl": "file:///android_asset/places/62_1.jpg"
+      },
+      {
+        "name": "Ovacık Munzur Gözeleri",
+        "lat": 39.3278,
+        "lon": 39.0608,
+        "imageUrl": "file:///android_asset/places/62_2.jpg"
+      }
     ]
   },
   {
@@ -953,15 +1668,30 @@
     "name": "Şanlıurfa",
     "region": "Güneydoğu Anadolu",
     "category": "Kültür",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Gobekli_Tepe.jpg/640px-Gobekli_Tepe.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Urfa_Castle_02.jpg/500px-Urfa_Castle_02.jpg",
     "lat": 37.1674,
     "lon": 38.7955,
     "avgHotelCost": 1650.0,
     "avgFoodCost": 650.0,
     "popularPlaces": [
-      {"name": "Göbeklitepe", "lat": 37.2232, "lon": 38.9224, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Gobekli_Tepe.jpg/640px-Gobekli_Tepe.jpg"},
-      {"name": "Balıklıgöl", "lat": 37.1483, "lon": 38.7844, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Balikligol_Sanliurfa.jpg/640px-Balikligol_Sanliurfa.jpg"},
-      {"name": "Halfeti", "lat": 37.2458, "lon": 37.8686, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Gobekli_Tepe.jpg/640px-Gobekli_Tepe.jpg"}
+      {
+        "name": "Göbeklitepe",
+        "lat": 37.2232,
+        "lon": 38.9224,
+        "imageUrl": "file:///android_asset/places/63_1.jpg"
+      },
+      {
+        "name": "Balıklıgöl",
+        "lat": 37.1483,
+        "lon": 38.7844,
+        "imageUrl": "file:///android_asset/places/63_2.jpg"
+      },
+      {
+        "name": "Halfeti",
+        "lat": 37.2458,
+        "lon": 37.8686,
+        "imageUrl": "file:///android_asset/places/63_3.jpg"
+      }
     ]
   },
   {
@@ -969,14 +1699,24 @@
     "name": "Uşak",
     "region": "Ege",
     "category": "Doğa",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Ulubey_Canyon.jpg/640px-Ulubey_Canyon.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Mendepazar%C4%B1.JPG/960px-Mendepazar%C4%B1.JPG",
     "lat": 38.6823,
     "lon": 29.4082,
     "avgHotelCost": 1250.0,
     "avgFoodCost": 480.0,
     "popularPlaces": [
-      {"name": "Ulubey Kanyonu", "lat": 38.4064, "lon": 29.2797, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Ulubey_Canyon.jpg/640px-Ulubey_Canyon.jpg"},
-      {"name": "Taşyaran Vadisi", "lat": 38.6417, "lon": 29.7547, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Ulubey_Canyon.jpg/640px-Ulubey_Canyon.jpg"}
+      {
+        "name": "Ulubey Kanyonu",
+        "lat": 38.4064,
+        "lon": 29.2797,
+        "imageUrl": "file:///android_asset/places/64_1.jpg"
+      },
+      {
+        "name": "Taşyaran Vadisi",
+        "lat": 38.6417,
+        "lon": 29.7547,
+        "imageUrl": "file:///android_asset/places/64_2.jpg"
+      }
     ]
   },
   {
@@ -984,15 +1724,30 @@
     "name": "Van",
     "region": "Doğu Anadolu",
     "category": "Doğa",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Akdamar_Island_Van.jpg/640px-Akdamar_Island_Van.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Armenian_Church_of_the_Holy_Cross%2C_Akdamar_Island%2C_2007.jpg/500px-Armenian_Church_of_the_Holy_Cross%2C_Akdamar_Island%2C_2007.jpg",
     "lat": 38.4891,
     "lon": 43.4089,
     "avgHotelCost": 1550.0,
     "avgFoodCost": 580.0,
     "popularPlaces": [
-      {"name": "Akdamar Adası ve Kilisesi", "lat": 38.3408, "lon": 43.0369, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Akdamar_Island_Van.jpg/640px-Akdamar_Island_Van.jpg"},
-      {"name": "Van Kalesi", "lat": 38.5033, "lon": 43.3397, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Akdamar_Island_Van.jpg/640px-Akdamar_Island_Van.jpg"},
-      {"name": "Muradiye Şelalesi", "lat": 39.0558, "lon": 43.7567, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Akdamar_Island_Van.jpg/640px-Akdamar_Island_Van.jpg"}
+      {
+        "name": "Akdamar Adası ve Kilisesi",
+        "lat": 38.3408,
+        "lon": 43.0369,
+        "imageUrl": "file:///android_asset/places/65_1.jpg"
+      },
+      {
+        "name": "Van Kalesi",
+        "lat": 38.5033,
+        "lon": 43.3397,
+        "imageUrl": "file:///android_asset/places/65_2.jpg"
+      },
+      {
+        "name": "Muradiye Şelalesi",
+        "lat": 39.0558,
+        "lon": 43.7567,
+        "imageUrl": "file:///android_asset/places/65_3.jpg"
+      }
     ]
   },
   {
@@ -1000,14 +1755,24 @@
     "name": "Yozgat",
     "region": "İç Anadolu",
     "category": "Doğa",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Yozgat_Camlik.jpg/640px-Yozgat_Camlik.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Ormanc%C4%B1lar%C4%B1n_Emekleri_Burada_-_panoramio.jpg/500px-Ormanc%C4%B1lar%C4%B1n_Emekleri_Burada_-_panoramio.jpg",
     "lat": 39.8181,
     "lon": 34.8147,
     "avgHotelCost": 1150.0,
     "avgFoodCost": 450.0,
     "popularPlaces": [
-      {"name": "Yozgat Çamlığı Milli Parkı", "lat": 39.8056, "lon": 34.8108, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Yozgat_Camlik.jpg/640px-Yozgat_Camlik.jpg"},
-      {"name": "Sarıkaya Roma Hamamı", "lat": 39.4936, "lon": 35.3769, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Yozgat_Camlik.jpg/640px-Yozgat_Camlik.jpg"}
+      {
+        "name": "Yozgat Çamlığı Milli Parkı",
+        "lat": 39.8056,
+        "lon": 34.8108,
+        "imageUrl": "file:///android_asset/places/66_1.jpg"
+      },
+      {
+        "name": "Sarıkaya Roma Hamamı",
+        "lat": 39.4936,
+        "lon": 35.3769,
+        "imageUrl": "file:///android_asset/places/66_2.jpg"
+      }
     ]
   },
   {
@@ -1015,14 +1780,24 @@
     "name": "Zonguldak",
     "region": "Karadeniz",
     "category": "Doğa",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Gokgol_Cave.jpg/640px-Gokgol_Cave.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Zonguldak_51.jpg/960px-Zonguldak_51.jpg",
     "lat": 41.4564,
     "lon": 31.7987,
     "avgHotelCost": 1300.0,
     "avgFoodCost": 500.0,
     "popularPlaces": [
-      {"name": "Gökgöl Mağarası", "lat": 41.4383, "lon": 31.8303, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Gokgol_Cave.jpg/640px-Gokgol_Cave.jpg"},
-      {"name": "Filyos Antik Kenti", "lat": 41.5736, "lon": 32.0297, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Gokgol_Cave.jpg/640px-Gokgol_Cave.jpg"}
+      {
+        "name": "Gökgöl Mağarası",
+        "lat": 41.4383,
+        "lon": 31.8303,
+        "imageUrl": "file:///android_asset/places/67_1.jpg"
+      },
+      {
+        "name": "Filyos Antik Kenti",
+        "lat": 41.5736,
+        "lon": 32.0297,
+        "imageUrl": "file:///android_asset/places/67_2.jpg"
+      }
     ]
   },
   {
@@ -1030,14 +1805,24 @@
     "name": "Aksaray",
     "region": "İç Anadolu",
     "category": "Doğa",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Ihlara_Valley.jpg/640px-Ihlara_Valley.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/AksaraySquare.jpg/960px-AksaraySquare.jpg",
     "lat": 38.3687,
-    "lon": 34.0370,
+    "lon": 34.037,
     "avgHotelCost": 1300.0,
     "avgFoodCost": 480.0,
     "popularPlaces": [
-      {"name": "Ihlara Vadisi", "lat": 38.2533, "lon": 34.3025, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Ihlara_Valley.jpg/640px-Ihlara_Valley.jpg"},
-      {"name": "Sultanhanı Kervansarayı", "lat": 38.2469, "lon": 33.5472, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Ihlara_Valley.jpg/640px-Ihlara_Valley.jpg"}
+      {
+        "name": "Ihlara Vadisi",
+        "lat": 38.2533,
+        "lon": 34.3025,
+        "imageUrl": "file:///android_asset/places/68_1.jpg"
+      },
+      {
+        "name": "Sultanhanı Kervansarayı",
+        "lat": 38.2469,
+        "lon": 33.5472,
+        "imageUrl": "file:///android_asset/places/68_2.jpg"
+      }
     ]
   },
   {
@@ -1045,14 +1830,24 @@
     "name": "Bayburt",
     "region": "Karadeniz",
     "category": "Kültür",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Baksi_Museum.jpg/640px-Baksi_Museum.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/BayburtKalesi.jpg/960px-BayburtKalesi.jpg",
     "lat": 40.2552,
     "lon": 40.2249,
     "avgHotelCost": 1100.0,
     "avgFoodCost": 440.0,
     "popularPlaces": [
-      {"name": "Baksı Müzesi", "lat": 40.4839, "lon": 40.3119, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Baksi_Museum.jpg/640px-Baksi_Museum.jpg"},
-      {"name": "Bayburt Kalesi", "lat": 40.2625, "lon": 40.2314, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Baksi_Museum.jpg/640px-Baksi_Museum.jpg"}
+      {
+        "name": "Baksı Müzesi",
+        "lat": 40.4839,
+        "lon": 40.3119,
+        "imageUrl": "file:///android_asset/places/69_1.jpg"
+      },
+      {
+        "name": "Bayburt Kalesi",
+        "lat": 40.2625,
+        "lon": 40.2314,
+        "imageUrl": "file:///android_asset/places/69_2.jpg"
+      }
     ]
   },
   {
@@ -1060,14 +1855,24 @@
     "name": "Karaman",
     "region": "İç Anadolu",
     "category": "Kültür",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Taskale_Karaman.jpg/640px-Taskale_Karaman.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Karaman_clocktower_4817_%28cropped%29.jpg/500px-Karaman_clocktower_4817_%28cropped%29.jpg",
     "lat": 37.1759,
     "lon": 33.2287,
     "avgHotelCost": 1150.0,
     "avgFoodCost": 450.0,
     "popularPlaces": [
-      {"name": "Taşkale Tahıl Ambarları", "lat": 37.1367, "lon": 33.6119, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Taskale_Karaman.jpg/640px-Taskale_Karaman.jpg"},
-      {"name": "Karaman Kalesi", "lat": 37.1828, "lon": 33.2108, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Taskale_Karaman.jpg/640px-Taskale_Karaman.jpg"}
+      {
+        "name": "Taşkale Tahıl Ambarları",
+        "lat": 37.1367,
+        "lon": 33.6119,
+        "imageUrl": "file:///android_asset/places/70_1.jpg"
+      },
+      {
+        "name": "Karaman Kalesi",
+        "lat": 37.1828,
+        "lon": 33.2108,
+        "imageUrl": "file:///android_asset/places/70_2.jpg"
+      }
     ]
   },
   {
@@ -1075,14 +1880,24 @@
     "name": "Kırıkkale",
     "region": "İç Anadolu",
     "category": "Kültür",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Cesnigir_Bridge.jpg/640px-Cesnigir_Bridge.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/K%C4%B1r%C4%B1kkale_1_%282013%29_-_panoramio.jpg/960px-K%C4%B1r%C4%B1kkale_1_%282013%29_-_panoramio.jpg",
     "lat": 39.8468,
     "lon": 33.5153,
     "avgHotelCost": 1150.0,
     "avgFoodCost": 450.0,
     "popularPlaces": [
-      {"name": "Çeşnigir Köprüsü ve Kanyonu", "lat": 39.5889, "lon": 33.4336, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Cesnigir_Bridge.jpg/640px-Cesnigir_Bridge.jpg"},
-      {"name": "Silah Sanayi Müzesi", "lat": 39.8394, "lon": 33.5042, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Cesnigir_Bridge.jpg/640px-Cesnigir_Bridge.jpg"}
+      {
+        "name": "Çeşnigir Köprüsü ve Kanyonu",
+        "lat": 39.5889,
+        "lon": 33.4336,
+        "imageUrl": "file:///android_asset/places/71_1.jpg"
+      },
+      {
+        "name": "Silah Sanayi Müzesi",
+        "lat": 39.8394,
+        "lon": 33.5042,
+        "imageUrl": "file:///android_asset/places/71_2.jpg"
+      }
     ]
   },
   {
@@ -1090,14 +1905,24 @@
     "name": "Batman",
     "region": "Güneydoğu Anadolu",
     "category": "Kültür",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Hasankeyf_Batman.jpg/640px-Hasankeyf_Batman.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Batman%C3%AA-3.jpg/960px-Batman%C3%AA-3.jpg",
     "lat": 37.8812,
     "lon": 41.1351,
     "avgHotelCost": 1250.0,
     "avgFoodCost": 480.0,
     "popularPlaces": [
-      {"name": "Hasankeyf", "lat": 37.7119, "lon": 41.4125, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Hasankeyf_Batman.jpg/640px-Hasankeyf_Batman.jpg"},
-      {"name": "Malabadi Köprüsü", "lat": 38.1539, "lon": 41.2036, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Hasankeyf_Batman.jpg/640px-Hasankeyf_Batman.jpg"}
+      {
+        "name": "Hasankeyf",
+        "lat": 37.7119,
+        "lon": 41.4125,
+        "imageUrl": "file:///android_asset/places/72_1.jpg"
+      },
+      {
+        "name": "Malabadi Köprüsü",
+        "lat": 38.1539,
+        "lon": 41.2036,
+        "imageUrl": "file:///android_asset/places/72_2.jpg"
+      }
     ]
   },
   {
@@ -1105,14 +1930,24 @@
     "name": "Şırnak",
     "region": "Güneydoğu Anadolu",
     "category": "Kültür",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Cizre_Red_Madrasa.jpg/640px-Cizre_Red_Madrasa.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/%C5%9E%C4%B1rnak_%C5%9Fehir_g%C3%B6r%C3%BCn%C3%BCm%C3%BC.jpg/250px-%C5%9E%C4%B1rnak_%C5%9Fehir_g%C3%B6r%C3%BCn%C3%BCm%C3%BC.jpg",
     "lat": 37.5164,
     "lon": 42.4611,
     "avgHotelCost": 1150.0,
     "avgFoodCost": 450.0,
     "popularPlaces": [
-      {"name": "Cizre Kırmızı Medrese", "lat": 37.3267, "lon": 42.1908, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Cizre_Red_Madrasa.jpg/640px-Cizre_Red_Madrasa.jpg"},
-      {"name": "Kasrik Boğazı", "lat": 37.3922, "lon": 42.1558, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Cizre_Red_Madrasa.jpg/640px-Cizre_Red_Madrasa.jpg"}
+      {
+        "name": "Cizre Kırmızı Medrese",
+        "lat": 37.3267,
+        "lon": 42.1908,
+        "imageUrl": "file:///android_asset/places/73_1.jpg"
+      },
+      {
+        "name": "Kasrik Boğazı",
+        "lat": 37.3922,
+        "lon": 42.1558,
+        "imageUrl": "file:///android_asset/places/73_2.jpg"
+      }
     ]
   },
   {
@@ -1120,14 +1955,24 @@
     "name": "Bartın",
     "region": "Karadeniz",
     "category": "Deniz",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Amasra_Bartin.jpg/640px-Amasra_Bartin.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Visit_Amasra_Bart%C4%B1n_Turkey.jpg/500px-Visit_Amasra_Bart%C4%B1n_Turkey.jpg",
     "lat": 41.6344,
     "lon": 32.3375,
     "avgHotelCost": 1650.0,
     "avgFoodCost": 580.0,
     "popularPlaces": [
-      {"name": "Amasra Kalesi ve Kemere Köprüsü", "lat": 41.7494, "lon": 32.3867, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Amasra_Bartin.jpg/640px-Amasra_Bartin.jpg"},
-      {"name": "İnkumu Plajı", "lat": 41.6744, "lon": 32.2236, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Amasra_Bartin.jpg/640px-Amasra_Bartin.jpg"}
+      {
+        "name": "Amasra Kalesi ve Kemere Köprüsü",
+        "lat": 41.7494,
+        "lon": 32.3867,
+        "imageUrl": "file:///android_asset/places/74_1.jpg"
+      },
+      {
+        "name": "İnkumu Plajı",
+        "lat": 41.6744,
+        "lon": 32.2236,
+        "imageUrl": "file:///android_asset/places/74_2.jpg"
+      }
     ]
   },
   {
@@ -1135,14 +1980,24 @@
     "name": "Ardahan",
     "region": "Doğu Anadolu",
     "category": "Doğa",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Lake_Cildir.jpg/640px-Lake_Cildir.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Ardahan.JPG/330px-Ardahan.JPG",
     "lat": 41.1105,
     "lon": 42.7022,
     "avgHotelCost": 1150.0,
     "avgFoodCost": 450.0,
     "popularPlaces": [
-      {"name": "Ardahan Kalesi", "lat": 41.1167, "lon": 42.7056, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Lake_Cildir.jpg/640px-Lake_Cildir.jpg"},
-      {"name": "Şeytan Kalesi", "lat": 41.1489, "lon": 43.1333, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Lake_Cildir.jpg/640px-Lake_Cildir.jpg"}
+      {
+        "name": "Ardahan Kalesi",
+        "lat": 41.1167,
+        "lon": 42.7056,
+        "imageUrl": "file:///android_asset/places/75_1.jpg"
+      },
+      {
+        "name": "Şeytan Kalesi",
+        "lat": 41.1489,
+        "lon": 43.1333,
+        "imageUrl": "file:///android_asset/places/75_2.jpg"
+      }
     ]
   },
   {
@@ -1150,14 +2005,24 @@
     "name": "Iğdır",
     "region": "Doğu Anadolu",
     "category": "Doğa",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Mount_Ararat.jpg/640px-Mount_Ararat.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fc/I%C4%9Fd%C4%B1r_ve_A%C4%9Fr%C4%B1_Da%C4%9F%C4%B1.jpg",
     "lat": 39.9237,
-    "lon": 44.0450,
+    "lon": 44.045,
     "avgHotelCost": 1150.0,
     "avgFoodCost": 450.0,
     "popularPlaces": [
-      {"name": "Tuzluca Tuz Mağaraları", "lat": 40.0442, "lon": 43.6611, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Mount_Ararat.jpg/640px-Mount_Ararat.jpg"},
-      {"name": "Gökkuşağı Tepeleri", "lat": 40.0419, "lon": 43.6531, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Mount_Ararat.jpg/640px-Mount_Ararat.jpg"}
+      {
+        "name": "Tuzluca Tuz Mağaraları",
+        "lat": 40.0442,
+        "lon": 43.6611,
+        "imageUrl": "file:///android_asset/places/76_1.jpg"
+      },
+      {
+        "name": "Gökkuşağı Tepeleri",
+        "lat": 40.0419,
+        "lon": 43.6531,
+        "imageUrl": "file:///android_asset/places/76_2.jpg"
+      }
     ]
   },
   {
@@ -1165,14 +2030,24 @@
     "name": "Yalova",
     "region": "Marmara",
     "category": "Doğa",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Yuruyen_Kosk_Yalova.jpg/640px-Yuruyen_Kosk_Yalova.jpg",
-    "lat": 40.6500,
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Yalova_Seaside.JPG/500px-Yalova_Seaside.JPG",
+    "lat": 40.65,
     "lon": 29.2667,
     "avgHotelCost": 1750.0,
     "avgFoodCost": 600.0,
     "popularPlaces": [
-      {"name": "Yürüyen Köşk", "lat": 40.6636, "lon": 29.2869, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Yuruyen_Kosk_Yalova.jpg/640px-Yuruyen_Kosk_Yalova.jpg"},
-      {"name": "Yalova Termal Kaplıcaları", "lat": 40.6058, "lon": 29.1706, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Yuruyen_Kosk_Yalova.jpg/640px-Yuruyen_Kosk_Yalova.jpg"}
+      {
+        "name": "Yürüyen Köşk",
+        "lat": 40.6636,
+        "lon": 29.2869,
+        "imageUrl": "file:///android_asset/places/77_1.jpg"
+      },
+      {
+        "name": "Yalova Termal Kaplıcaları",
+        "lat": 40.6058,
+        "lon": 29.1706,
+        "imageUrl": "file:///android_asset/places/77_2.jpg"
+      }
     ]
   },
   {
@@ -1180,14 +2055,24 @@
     "name": "Karabük",
     "region": "Karadeniz",
     "category": "Kültür",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Safranbolu_Houses.jpg/640px-Safranbolu_Houses.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Karabuk.jpg/500px-Karabuk.jpg",
     "lat": 41.2061,
     "lon": 32.6204,
     "avgHotelCost": 1650.0,
     "avgFoodCost": 560.0,
     "popularPlaces": [
-      {"name": "Safranbolu Tarihi Evleri", "lat": 41.2458, "lon": 32.6928, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Safranbolu_Houses.jpg/640px-Safranbolu_Houses.jpg"},
-      {"name": "Kristal Cam Teras", "lat": 41.2825, "lon": 32.6819, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Safranbolu_Houses.jpg/640px-Safranbolu_Houses.jpg"}
+      {
+        "name": "Safranbolu Tarihi Evleri",
+        "lat": 41.2458,
+        "lon": 32.6928,
+        "imageUrl": "file:///android_asset/places/78_1.jpg"
+      },
+      {
+        "name": "Kristal Cam Teras",
+        "lat": 41.2825,
+        "lon": 32.6819,
+        "imageUrl": "file:///android_asset/places/78_2.jpg"
+      }
     ]
   },
   {
@@ -1195,14 +2080,24 @@
     "name": "Kilis",
     "region": "Güneydoğu Anadolu",
     "category": "Gastronomi",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Ravanda_Castle.jpg/640px-Ravanda_Castle.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Kilis_city_center.jpg/330px-Kilis_city_center.jpg",
     "lat": 36.7184,
     "lon": 37.1212,
     "avgHotelCost": 1100.0,
     "avgFoodCost": 480.0,
     "popularPlaces": [
-      {"name": "Ravanda Kalesi", "lat": 36.8758, "lon": 37.0642, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Ravanda_Castle.jpg/640px-Ravanda_Castle.jpg"},
-      {"name": "Oylum Höyük", "lat": 36.6939, "lon": 37.1753, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Ravanda_Castle.jpg/640px-Ravanda_Castle.jpg"}
+      {
+        "name": "Ravanda Kalesi",
+        "lat": 36.8758,
+        "lon": 37.0642,
+        "imageUrl": "file:///android_asset/places/79_1.jpg"
+      },
+      {
+        "name": "Oylum Höyük",
+        "lat": 36.6939,
+        "lon": 37.1753,
+        "imageUrl": "file:///android_asset/places/79_2.jpg"
+      }
     ]
   },
   {
@@ -1210,14 +2105,24 @@
     "name": "Osmaniye",
     "region": "Akdeniz",
     "category": "Kültür",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Karatepe_Aslantas.jpg/640px-Karatepe_Aslantas.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Osmaniyenin_genel_g%C3%B6r%C3%BCnt%C3%BCs%C3%BC.jpg/500px-Osmaniyenin_genel_g%C3%B6r%C3%BCnt%C3%BCs%C3%BC.jpg",
     "lat": 37.0742,
     "lon": 36.2478,
     "avgHotelCost": 1200.0,
     "avgFoodCost": 460.0,
     "popularPlaces": [
-      {"name": "Karatepe-Aslantaş Açık Hava Müzesi", "lat": 37.2944, "lon": 36.2547, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Karatepe_Aslantas.jpg/640px-Karatepe_Aslantas.jpg"},
-      {"name": "Kastabala Antik Kenti", "lat": 37.1744, "lon": 36.1869, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Karatepe_Aslantas.jpg/640px-Karatepe_Aslantas.jpg"}
+      {
+        "name": "Karatepe-Aslantaş Açık Hava Müzesi",
+        "lat": 37.2944,
+        "lon": 36.2547,
+        "imageUrl": "file:///android_asset/places/80_1.jpg"
+      },
+      {
+        "name": "Kastabala Antik Kenti",
+        "lat": 37.1744,
+        "lon": 36.1869,
+        "imageUrl": "file:///android_asset/places/80_2.jpg"
+      }
     ]
   },
   {
@@ -1225,14 +2130,24 @@
     "name": "Düzce",
     "region": "Karadeniz",
     "category": "Doğa",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Guzeldere_Waterfall.jpg/640px-Guzeldere_Waterfall.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/645x344-1573480687396.jpg/500px-645x344-1573480687396.jpg",
     "lat": 40.8438,
     "lon": 31.1565,
     "avgHotelCost": 1450.0,
     "avgFoodCost": 520.0,
     "popularPlaces": [
-      {"name": "Güzeldere Şelalesi", "lat": 40.7206, "lon": 31.0497, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Guzeldere_Waterfall.jpg/640px-Guzeldere_Waterfall.jpg"},
-      {"name": "Akçakoca Ceneviz Kalesi", "lat": 41.0875, "lon": 31.0928, "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Guzeldere_Waterfall.jpg/640px-Guzeldere_Waterfall.jpg"}
+      {
+        "name": "Güzeldere Şelalesi",
+        "lat": 40.7206,
+        "lon": 31.0497,
+        "imageUrl": "file:///android_asset/places/81_1.jpg"
+      },
+      {
+        "name": "Akçakoca Ceneviz Kalesi",
+        "lat": 41.0875,
+        "lon": 31.0928,
+        "imageUrl": "file:///android_asset/places/81_2.jpg"
+      }
     ]
   }
 ]

@@ -165,15 +165,12 @@
                     android:textSize="16sp"
                     android:textStyle="bold" />
 
-                <TextView
-                    android:id="@+id/tvPopularPlacesList"
+                <LinearLayout
+                    android:id="@+id/popularPlacesContainer"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
-                    android:lineSpacingExtra="4dp"
-                    android:text="• Ayasofya\n• Galata Kulesi"
-                    android:textColor="@color/tm_on_surface_variant"
-                    android:textSize="14sp" />
+                    android:orientation="vertical"
+                    android:layout_marginTop="6dp" />
 
                 <!-- Plan Trip Card -->
                 <com.google.android.material.card.MaterialCardView

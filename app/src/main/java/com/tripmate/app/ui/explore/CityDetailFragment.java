@@ -17,7 +17,9 @@ import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
-import com.bumptech.glide.Glide;
+import com.tripmate.app.utils.CityPhotos;
+import com.tripmate.app.utils.PlacePhotos;
+import com.tripmate.app.databinding.ItemPopularPlaceBinding;
 import com.tripmate.app.R;
 import com.tripmate.app.data.local.entity.City;
 import com.tripmate.app.data.remote.model.CityDto;
@@ -170,12 +172,7 @@ public class CityDetailFragment extends Fragment {
             binding.tvAvgHotelCost.setText(currencyFormat.format(city.getAvgHotelCost()) + " TL");
             binding.tvAvgFoodCost.setText(currencyFormat.format(city.getAvgFoodCost()) + " TL");
 
-            Glide.with(this)
-                    .load(city.getImageUrl())
-                    .placeholder(R.drawable.bg_city_placeholder)
-                    .error(R.drawable.bg_city_placeholder)
-                    .centerCrop()
-                    .into(binding.ivCityHero);
+            CityPhotos.show(binding.ivCityHero, city);
 
             if (city.isFavorite()) {
                 binding.btnDetailFavorite.setImageResource(R.drawable.ic_favorite_filled);
@@ -190,17 +187,13 @@ public class CityDetailFragment extends Fragment {
             }
 
             List<CityDto.PopularPlaceDto> places = AssetJsonHelper.parsePopularPlaces(city.getPopularPlacesJson());
-            if (places.isEmpty()) {
-                binding.tvPopularPlacesList.setText("Popüler mekan bilgisi bulunmuyor.");
-            } else {
-                StringBuilder sb = new StringBuilder();
-                for (int i = 0; i < places.size(); i++) {
-                    sb.append("• ").append(places.get(i).getName());
-                    if (i < places.size() - 1) {
-                        sb.append("\n");
-                    }
-                }
-                binding.tvPopularPlacesList.setText(sb.toString());
+            binding.popularPlacesContainer.removeAllViews();
+            for (CityDto.PopularPlaceDto place : places) {
+                ItemPopularPlaceBinding row = ItemPopularPlaceBinding.inflate(
+                        getLayoutInflater(), binding.popularPlacesContainer, false);
+                row.placeTitle.setText(place.getName());
+                PlacePhotos.bind(row.placePhoto, row.getRoot(), place.getName(), place.getImageUrl());
+                binding.popularPlacesContainer.addView(row.getRoot());
             }
 
             updateBudgetPreview();

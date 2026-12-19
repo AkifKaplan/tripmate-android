@@ -4,7 +4,7 @@
 
 ## Özellikler
 
-- **81 İl Keşif & Offline-First Senkronizasyon:** 7 coğrafi bölge ve **Favoriler** filtresi (`ChipGroup`), anlık arama, Room veritabanında favori saklama ve uzak JSON / yerel `assets/cities.json` yedek senkronizasyonu.
+- **81 İl Keşif & Offline-First Senkronizasyon:** 7 coğrafi bölge ve **Favoriler** filtresi (`ChipGroup`), anlık arama, Room veritabanında favori saklama ve yerel `assets/cities.json` üzerinden senkronizasyon.
 - **Akıllı Seyahat Planlama & Otomatik Bütçe:** Tarih aralığı ve ulaşım türü (`Spinner`) seçimine göre şehir ortalamalarıyla otomatik bütçe hesabı (`günSayısı × (otel + yemek) + ulaşım`).
 - **Open-Meteo Varış Hava Durumu & Akıllı Valiz Önerisi:**
   - Seyahat tarihine göre Open-Meteo API üzerinden varış hava durumu tahmini.
@@ -42,4 +42,12 @@
 ./gradlew testDebugUnitTest
 ```
 
-> **Not:** Uygulama, 81 il verisini `ApiClient.REMOTE_CITIES_JSON_URL` üzerinden (GitHub Raw JSON) çeker; internet bağlantısı olmadığında yerel `app/src/main/assets/cities.json` yedeğini otomatik kullanır.
+## Şehir fotoğrafları
+
+Bu sürümde uzak JSON adresi boş bırakılmıştır. Şehir verileri `app/src/main/assets/cities.json` dosyasından okunur. Glide, şehir listesinde ve detay ekranında aynı ilin `assets/city_photos/{id}.jpg` kopyasını ağ isteği sırasında ve hata durumunda kullanır. Fotoğraf kaynakları için [FOTOGRAFLAR.md](FOTOGRAFLAR.md) dosyasına bakın.
+
+Mevcut kurulumlar ilk açılışta fotoğraf adreslerini günceller. Gelecekte fotoğraf değiştirirken yerel JPG ile JSON bağlantısını birlikte yenileyin ve TripRepository içindeki PHOTO_VERSION değerini artırın.
+
+## Gezilecek yerler
+
+Şehir detayında mekân satırına, seyahat planında küçük fotoğrafa dokunarak görseli büyütebilirsiniz. Glide, 183 mekânın dosyalarını internet gerekmeden assets/places dizininden okur. Dosya adında il kodu ve şehirdeki sıra numarası kullanılır. Önceki seyahatlerde kayıtlı yerler ad ve koordinatlarıyla eşleştirilir. Özel eklenen yerlerde fotoğraf yoksa konum simgesi gösterilir.

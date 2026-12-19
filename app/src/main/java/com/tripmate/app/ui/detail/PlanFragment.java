@@ -17,7 +17,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.bumptech.glide.Glide;
+import com.tripmate.app.utils.PlacePhotos;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.tripmate.app.R;
 import com.tripmate.app.data.local.entity.Trip;
@@ -279,12 +279,8 @@ public class PlanFragment extends Fragment {
                     itemBinding.tvPlaceNote.setText("Not eklemek için not ikonuna dokun");
                 }
 
-                Glide.with(itemBinding.ivPlaceThumb.getContext())
-                        .load(place.getImageUrl())
-                        .placeholder(R.drawable.bg_city_placeholder)
-                        .error(R.drawable.bg_city_placeholder)
-                        .centerCrop()
-                        .into(itemBinding.ivPlaceThumb);
+                PlacePhotos.bind(itemBinding.ivPlaceThumb, itemBinding.ivPlaceThumb,
+                        place.getName(), place.getImageUrl());
 
                 itemBinding.cbPlaceVisited.setOnCheckedChangeListener(null);
                 itemBinding.cbPlaceVisited.setChecked(place.isVisited());

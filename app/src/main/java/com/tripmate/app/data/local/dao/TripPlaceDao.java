@@ -24,6 +24,9 @@ public interface TripPlaceDao {
     @Update
     void update(TripPlace place);
 
+    @Query("UPDATE trip_places SET imageUrl = :url WHERE name = :name AND lat = :lat AND lon = :lon")
+    void updatePhoto(String name, double lat, double lon, String url);
+
     @Delete
     void delete(TripPlace place);
 
