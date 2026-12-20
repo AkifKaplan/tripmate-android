@@ -77,6 +77,13 @@ public class TripDetailFragment extends Fragment {
                 requireActivity().getSupportFragmentManager().popBackStack()
         );
 
+        binding.toolbarTripDetail.getMenu().add("TripMate AI")
+                .setShowAsActionFlags(android.view.MenuItem.SHOW_AS_ACTION_ALWAYS)
+                .setOnMenuItemClickListener(item -> {
+                    startActivity(new android.content.Intent(requireContext(),
+                            com.tripmate.app.ui.ai.AiActivity.class).putExtra("tripId", tripId));
+                    return true;
+                });
         setupViewPager();
         observeTripHeader();
     }

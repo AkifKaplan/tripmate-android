@@ -601,6 +601,7 @@ public class TripRepository {
         AppDatabase.DATABASE_EXECUTOR.execute(() -> {
             TripReminderWorker.cancelReminder(appContext, trip.getId());
             tripDao.delete(trip);
+            new java.io.File(appContext.getNoBackupFilesDir(), "trip-ai-" + trip.getId() + ".json").delete();
             TripCountdownWidgetProvider.refreshAllWidgets(appContext);
         });
     }

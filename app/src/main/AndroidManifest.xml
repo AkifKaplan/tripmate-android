@@ -21,6 +21,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.TripMate"
         android:usesCleartextTraffic="false">
+        <activity android:name=".ui.ai.AiActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
 
         <activity
             android:name=".ui.MainActivity"
