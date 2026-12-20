@@ -24,16 +24,19 @@ public interface TripPlaceDao {
     @Update
     void update(TripPlace place);
 
+    @Update
+    void updateAll(List<TripPlace> places);
+
     @Query("UPDATE trip_places SET imageUrl = :url WHERE name = :name AND lat = :lat AND lon = :lon")
     void updatePhoto(String name, double lat, double lon, String url);
 
     @Delete
     void delete(TripPlace place);
 
-    @Query("SELECT * FROM trip_places WHERE tripId = :tripId ORDER BY id ASC")
+    @Query("SELECT * FROM trip_places WHERE tripId = :tripId ORDER BY dayNumber ASC, sortOrder ASC, id ASC")
     LiveData<List<TripPlace>> getPlacesByTripId(long tripId);
 
-    @Query("SELECT * FROM trip_places WHERE tripId = :tripId ORDER BY id ASC")
+    @Query("SELECT * FROM trip_places WHERE tripId = :tripId ORDER BY dayNumber ASC, sortOrder ASC, id ASC")
     List<TripPlace> getPlacesByTripIdSync(long tripId);
 
     @Query("UPDATE trip_places SET isVisited = :isVisited WHERE id = :placeId")
@@ -41,4 +44,10 @@ public interface TripPlaceDao {
 
     @Query("UPDATE trip_places SET note = :note WHERE id = :placeId")
     void updateNote(long placeId, String note);
+
+    @Query("UPDATE trip_places SET dayNumber = :dayNumber, timeSlot = :timeSlot WHERE id = :placeId")
+    void updateSchedule(long placeId, int dayNumber, String timeSlot);
+
+    @Query("UPDATE trip_places SET memoryPhotoPath = :memoryPhotoPath WHERE id = :placeId")
+    void updateMemoryPhotoPath(long placeId, String memoryPhotoPath);
 }

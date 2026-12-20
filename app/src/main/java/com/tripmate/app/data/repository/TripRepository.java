@@ -14,18 +14,24 @@ import com.tripmate.app.data.local.dao.ExpenseDao;
 import com.tripmate.app.data.local.dao.PackingDao;
 import com.tripmate.app.data.local.dao.TripDao;
 import com.tripmate.app.data.local.dao.TripPlaceDao;
+import com.tripmate.app.data.local.dao.TripStopDao;
 import com.tripmate.app.data.local.entity.City;
 import com.tripmate.app.data.local.entity.Expense;
 import com.tripmate.app.data.local.entity.PackingItem;
 import com.tripmate.app.data.local.entity.Trip;
 import com.tripmate.app.data.local.entity.TripPlace;
+import com.tripmate.app.data.local.entity.TripStop;
 import com.tripmate.app.data.remote.ApiClient;
 import com.tripmate.app.data.remote.CityApiService;
 import com.tripmate.app.data.remote.WeatherApiService;
 import com.tripmate.app.data.remote.model.CityDto;
 import com.tripmate.app.data.remote.model.WeatherResponse;
 import com.tripmate.app.utils.AssetJsonHelper;
+import com.tripmate.app.utils.CityTravelGuideHelper;
+import com.tripmate.app.utils.RouteOptimizer;
+import com.tripmate.app.utils.TransportHelper;
 import com.tripmate.app.utils.WeatherPackingHelper;
+import com.tripmate.app.widget.TripCountdownWidgetProvider;
 import com.tripmate.app.worker.TripReminderWorker;
 
 import java.text.SimpleDateFormat;
@@ -51,6 +57,8 @@ public class TripRepository {
     private static final String PHOTO_VERSION_KEY = "cityPhotoVersion";
     private static final int PHOTO_VERSION = 2;
     public static final String KEY_DARK_MODE = "isDarkMode";
+    public static final String KEY_DEFAULT_ORIGIN_CITY_ID = "defaultOriginCityId";
+    public static final int DEFAULT_ORIGIN_CITY_ID = 34; // İstanbul
 
     private static final long MILLIS_PER_DAY = 86_400_000L;
     private static final long FORECAST_HORIZON_DAYS = 16L;
@@ -64,6 +72,7 @@ public class TripRepository {
     private final TripPlaceDao tripPlaceDao;
     private final ExpenseDao expenseDao;
     private final PackingDao packingDao;
+    private final TripStopDao tripStopDao;
     private final CityApiService cityApiService;
     private final WeatherApiService weatherApiService;
     private final SharedPreferences prefs;
@@ -79,6 +88,7 @@ public class TripRepository {
         this.tripPlaceDao = database.tripPlaceDao();
         this.expenseDao = database.expenseDao();
         this.packingDao = database.packingDao();
+        this.tripStopDao = database.tripStopDao();
         this.cityApiService = ApiClient.getCityApiService();
         this.weatherApiService = ApiClient.getWeatherApiService();
         this.prefs = appContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
@@ -106,9 +116,20 @@ public class TripRepository {
                                                   long startDateMillis,
                                                   long endDateMillis,
                                                   double transportCost) {
+        return calculateEstimatedBudget(city, startDateMillis, endDateMillis, transportCost, 1);
+    }
+
+    public static double calculateEstimatedBudget(City city,
+                                                  long startDateMillis,
+                                                  long endDateMillis,
+                                                  double transportCost,
+                                                  int travelerCount) {
         long days = calculateTripDays(startDateMillis, endDateMillis);
-        double dailyCost = city != null ? (city.getAvgHotelCost() + city.getAvgFoodCost()) : 0.0;
-        return (days * dailyCost) + Math.max(0.0, transportCost);
+        int people = Math.max(1, travelerCount);
+        int rooms = (int) Math.ceil(people / 2.0);
+        double hotelDaily = city != null ? city.getAvgHotelCost() * rooms : 0.0;
+        double foodDaily = city != null ? city.getAvgFoodCost() * people : 0.0;
+        return (days * (hotelDaily + foodDaily)) + Math.max(0.0, transportCost);
     }
 
     // --- SharedPreferences Helpers ---
@@ -119,6 +140,14 @@ public class TripRepository {
 
     public void setDarkModeEnabled(boolean enabled) {
         prefs.edit().putBoolean(KEY_DARK_MODE, enabled).apply();
+    }
+
+    public int getDefaultOriginCityId() {
+        return prefs.getInt(KEY_DEFAULT_ORIGIN_CITY_ID, DEFAULT_ORIGIN_CITY_ID);
+    }
+
+    public void setDefaultOriginCityId(int cityId) {
+        prefs.edit().putInt(KEY_DEFAULT_ORIGIN_CITY_ID, cityId).apply();
     }
 
     public boolean isCitiesLoaded() {
@@ -251,23 +280,55 @@ public class TripRepository {
                                    double transportCost,
                                    String transportType,
                                    TripCreatedCallback callback) {
+        createTripFromCity(city, null, startDateMillis, endDateMillis,
+                transportCost, transportType, 0, 1, callback);
+    }
+
+    public void createTripFromCity(City city,
+                                   City originCity,
+                                   long startDateMillis,
+                                   long endDateMillis,
+                                   double transportCost,
+                                   String transportType,
+                                   int distanceKm,
+                                   int travelerCount,
+                                   TripCreatedCallback callback) {
         AppDatabase.DATABASE_EXECUTOR.execute(() -> {
-            double estimatedBudget = calculateEstimatedBudget(city, startDateMillis, endDateMillis, transportCost);
+            int safeTravelers = Math.max(1, travelerCount);
+            double estimatedBudget = calculateEstimatedBudget(
+                    city, startDateMillis, endDateMillis, transportCost, safeTravelers
+            );
+            String originName = originCity != null ? originCity.getName() : "";
+            double originLat = originCity != null ? originCity.getLat() : 0.0;
+            double originLon = originCity != null ? originCity.getLon() : 0.0;
+
             Trip trip = new Trip(
                     city.getName(),
                     startDateMillis,
                     endDateMillis,
                     estimatedBudget,
                     city.getLat(),
-                    city.getLon()
+                    city.getLon(),
+                    originName,
+                    originLat,
+                    originLon,
+                    transportType != null ? transportType : "",
+                    Math.max(0, distanceKm),
+                    safeTravelers
             );
             long tripId = tripDao.insert(trip);
             trip.setId(tripId);
 
-            // Popüler mekanları otomatik ekle
+            // Popüler mekanları günlere ve zaman dilimlerine dengeli dağıt
+            long tripDays = calculateTripDays(startDateMillis, endDateMillis);
+            String[] slots = {"Sabah", "Öğle", "Akşam"};
             List<CityDto.PopularPlaceDto> popularPlaces = AssetJsonHelper.parsePopularPlaces(city.getPopularPlacesJson());
             List<TripPlace> tripPlaces = new ArrayList<>();
-            for (CityDto.PopularPlaceDto p : popularPlaces) {
+            int maxDaySpread = (int) Math.min(Math.max(1L, tripDays), Math.max(1, popularPlaces.size()));
+            for (int i = 0; i < popularPlaces.size(); i++) {
+                CityDto.PopularPlaceDto p = popularPlaces.get(i);
+                int dayNum = (i % maxDaySpread) + 1;
+                String slot = slots[i % slots.length];
                 tripPlaces.add(new TripPlace(
                         tripId,
                         p.getName(),
@@ -275,6 +336,10 @@ public class TripRepository {
                         p.getLat(),
                         p.getLon(),
                         false,
+                        "",
+                        dayNum,
+                        slot,
+                        i,
                         ""
                 ));
             }
@@ -284,9 +349,10 @@ public class TripRepository {
 
             // Ulaşım gideri girildiyse ilk harcama kaydı olarak ekle
             if (transportCost > 0) {
+                String routePrefix = !originName.isEmpty() ? (originName + " → " + city.getName() + " ") : "";
                 String expenseTitle = (transportType != null && !transportType.isEmpty())
-                        ? transportType + " Bileti / Ulaşım"
-                        : "Şehirlerarası Ulaşım";
+                        ? routePrefix + transportType + " / Ulaşım"
+                        : routePrefix + "Şehirlerarası Ulaşım";
                 expenseDao.insert(new Expense(tripId, expenseTitle, "Ulaşım", transportCost));
             }
 
@@ -309,6 +375,7 @@ public class TripRepository {
 
             // Varış hava durumunu çek ve valiz önerilerini oluştur (arka planda)
             fetchWeatherAndApplyPackingSync(trip);
+            TripCountdownWidgetProvider.refreshAllWidgets(appContext);
 
             if (callback != null) {
                 mainHandler.post(() -> callback.onTripCreated(tripId));
@@ -316,10 +383,217 @@ public class TripRepository {
         });
     }
 
+    public void createRoadTrip(City originCity,
+                               List<RoadTripStopDraft> stopDrafts,
+                               long startDateMillis,
+                               String transportType,
+                               int travelerCount,
+                               double transportCost,
+                               TripCreatedCallback callback) {
+        if (stopDrafts == null || stopDrafts.isEmpty()) {
+            return;
+        }
+        AppDatabase.DATABASE_EXECUTOR.execute(() -> {
+            int safeTravelers = Math.max(1, travelerCount);
+            int rooms = (int) Math.ceil(safeTravelers / 2.0);
+            int totalNights = 0;
+            int totalKm = 0;
+            double hotelAndFoodTotal = 0.0;
+
+            double prevLat = originCity != null ? originCity.getLat() : stopDrafts.get(0).city.getLat();
+            double prevLon = originCity != null ? originCity.getLon() : stopDrafts.get(0).city.getLon();
+
+            StringBuilder titleBuilder = new StringBuilder();
+            List<Integer> legDistances = new ArrayList<>();
+
+            for (int i = 0; i < stopDrafts.size(); i++) {
+                RoadTripStopDraft draft = stopDrafts.get(i);
+                int nights = Math.max(1, draft.nights);
+                totalNights += nights;
+
+                int legKm = TransportHelper.calculateRoadDistanceKm(
+                        prevLat, prevLon, draft.city.getLat(), draft.city.getLon()
+                );
+                legDistances.add(legKm);
+                totalKm += legKm;
+                prevLat = draft.city.getLat();
+                prevLon = draft.city.getLon();
+
+                hotelAndFoodTotal += nights * ((draft.city.getAvgHotelCost() * rooms)
+                        + (draft.city.getAvgFoodCost() * safeTravelers));
+
+                if (i > 0) {
+                    titleBuilder.append(" → ");
+                }
+                titleBuilder.append(draft.city.getName());
+            }
+
+            String tripTitle = stopDrafts.size() > 1
+                    ? titleBuilder.toString() + " Turu"
+                    : stopDrafts.get(0).city.getName();
+
+            long endDateMillis = startDateMillis + (Math.max(1, totalNights) * MILLIS_PER_DAY);
+            double totalEstimatedBudget = hotelAndFoodTotal + Math.max(0.0, transportCost);
+
+            City firstStopCity = stopDrafts.get(0).city;
+            Trip trip = new Trip(
+                    tripTitle,
+                    startDateMillis,
+                    endDateMillis,
+                    totalEstimatedBudget,
+                    firstStopCity.getLat(),
+                    firstStopCity.getLon(),
+                    originCity != null ? originCity.getName() : "",
+                    originCity != null ? originCity.getLat() : 0.0,
+                    originCity != null ? originCity.getLon() : 0.0,
+                    transportType != null ? transportType : TransportHelper.TYPE_CAR,
+                    totalKm,
+                    safeTravelers
+            );
+            long tripId = tripDao.insert(trip);
+            trip.setId(tripId);
+
+            // Durakları ve her durağın popüler mekanlarını gün gün kaydet
+            List<TripStop> stopEntities = new ArrayList<>();
+            List<TripPlace> allPlaces = new ArrayList<>();
+            String[] slots = {"Sabah", "Öğle", "Akşam"};
+            int dayCursor = 1;
+            int sortCounter = 0;
+
+            for (int i = 0; i < stopDrafts.size(); i++) {
+                RoadTripStopDraft draft = stopDrafts.get(i);
+                int nights = Math.max(1, draft.nights);
+                stopEntities.add(new TripStop(
+                        tripId, i + 1, draft.city.getId(), draft.city.getName(),
+                        draft.city.getLat(), draft.city.getLon(), nights, legDistances.get(i)
+                ));
+
+                List<CityDto.PopularPlaceDto> cityPlaces = AssetJsonHelper.parsePopularPlaces(
+                        draft.city.getPopularPlacesJson()
+                );
+                for (int pIdx = 0; pIdx < cityPlaces.size(); pIdx++) {
+                    CityDto.PopularPlaceDto p = cityPlaces.get(pIdx);
+                    int assignedDay = dayCursor + (pIdx % nights);
+                    String label = stopDrafts.size() > 1
+                            ? p.getName() + " (" + draft.city.getName() + ")"
+                            : p.getName();
+                    allPlaces.add(new TripPlace(
+                            tripId,
+                            label,
+                            p.getImageUrl() != null ? p.getImageUrl() : draft.city.getImageUrl(),
+                            p.getLat(),
+                            p.getLon(),
+                            false,
+                            "",
+                            assignedDay,
+                            slots[pIdx % slots.length],
+                            sortCounter++,
+                            ""
+                    ));
+                }
+                dayCursor += nights;
+            }
+
+            if (!stopEntities.isEmpty()) {
+                tripStopDao.insertAll(stopEntities);
+            }
+            if (!allPlaces.isEmpty()) {
+                tripPlaceDao.insertAll(allPlaces);
+            }
+
+            if (transportCost > 0) {
+                expenseDao.insert(new Expense(
+                        tripId,
+                        (transportType != null ? transportType : "Ulaşım") + " • Tur Güzergahı (" + totalKm + " km)",
+                        "Ulaşım",
+                        transportCost,
+                        "Ben"
+                ));
+            }
+
+            List<String> defaults = Arrays.asList(
+                    "Kimlik / Ehliyet",
+                    "Telefon Şarj Aleti ve Powerbank",
+                    "Kişisel Bakım Çantası",
+                    "Yedek Kıyafetler",
+                    "Rahat Yürüyüş Ayakkabısı"
+            );
+            List<PackingItem> defaultItems = new ArrayList<>();
+            for (String itemName : defaults) {
+                defaultItems.add(new PackingItem(tripId, itemName, false, false));
+            }
+            packingDao.insertAll(defaultItems);
+
+            TripReminderWorker.scheduleReminder(appContext, trip);
+            fetchWeatherAndApplyPackingSync(trip);
+            TripCountdownWidgetProvider.refreshAllWidgets(appContext);
+
+            if (callback != null) {
+                mainHandler.post(() -> callback.onTripCreated(tripId));
+            }
+        });
+    }
+
+    public LiveData<List<TripStop>> getStopsByTripId(long tripId) {
+        return tripStopDao.getStopsByTripId(tripId);
+    }
+
+    public LiveData<List<TripStop>> getAllStops() {
+        return tripStopDao.getAllStops();
+    }
+
+    /**
+     * Tek şehirli seyahatlerde hedef ili, çok duraklı turlarda (Road Trip) ise
+     * tüm durak şehirlerini normalize edilmiş (tr_TR küçük harf) olarak döndürür.
+     */
+    public static List<String> extractNormalizedCityNames(Trip trip, List<TripStop> allStops) {
+        Locale tr = new Locale("tr", "TR");
+        List<String> result = new ArrayList<>();
+        if (trip == null) {
+            return result;
+        }
+        if (allStops != null) {
+            for (TripStop stop : allStops) {
+                if (stop.getTripId() == trip.getId()
+                        && stop.getCityName() != null
+                        && !stop.getCityName().trim().isEmpty()) {
+                    result.add(stop.getCityName().trim().toLowerCase(tr));
+                }
+            }
+        }
+        if (!result.isEmpty()) {
+            return result;
+        }
+        String raw = trip.getCityName();
+        if (raw == null || raw.trim().isEmpty()) {
+            return result;
+        }
+        String cleaned = raw.trim();
+        if (cleaned.endsWith(" Turu")) {
+            cleaned = cleaned.substring(0, cleaned.length() - " Turu".length()).trim();
+        }
+        if (cleaned.contains("→")) {
+            for (String part : cleaned.split("→")) {
+                String p = part.trim();
+                if (!p.isEmpty()) {
+                    result.add(p.toLowerCase(tr));
+                }
+            }
+        } else {
+            result.add(cleaned.toLowerCase(tr));
+        }
+        return result;
+    }
+
+    public void updateTripParticipants(long tripId, String participantsCsv) {
+        AppDatabase.DATABASE_EXECUTOR.execute(() -> tripDao.updateParticipants(tripId, participantsCsv));
+    }
+
     public void updateTrip(Trip trip) {
         AppDatabase.DATABASE_EXECUTOR.execute(() -> {
             tripDao.update(trip);
             TripReminderWorker.scheduleReminder(appContext, trip);
+            TripCountdownWidgetProvider.refreshAllWidgets(appContext);
         });
     }
 
@@ -327,6 +601,7 @@ public class TripRepository {
         AppDatabase.DATABASE_EXECUTOR.execute(() -> {
             TripReminderWorker.cancelReminder(appContext, trip.getId());
             tripDao.delete(trip);
+            TripCountdownWidgetProvider.refreshAllWidgets(appContext);
         });
     }
 
@@ -346,6 +621,27 @@ public class TripRepository {
 
     public void updatePlaceNote(long placeId, String note) {
         AppDatabase.DATABASE_EXECUTOR.execute(() -> tripPlaceDao.updateNote(placeId, note));
+    }
+
+    public void updatePlaceSchedule(long placeId, int dayNumber, String timeSlot) {
+        AppDatabase.DATABASE_EXECUTOR.execute(() -> tripPlaceDao.updateSchedule(placeId, Math.max(1, dayNumber), timeSlot));
+    }
+
+    public void updatePlaceMemoryPhoto(long placeId, String memoryPhotoPath) {
+        AppDatabase.DATABASE_EXECUTOR.execute(() -> tripPlaceDao.updateMemoryPhotoPath(placeId, memoryPhotoPath));
+    }
+
+    public void optimizeTripRoute(long tripId, double cityLat, double cityLon, RouteOptimizedCallback callback) {
+        AppDatabase.DATABASE_EXECUTOR.execute(() -> {
+            List<TripPlace> current = tripPlaceDao.getPlacesByTripIdSync(tripId);
+            RouteOptimizer.OptimizationResult result = RouteOptimizer.optimizePlacesByDay(current, cityLat, cityLon);
+            if (!result.optimizedPlaces.isEmpty()) {
+                tripPlaceDao.updateAll(result.optimizedPlaces);
+            }
+            if (callback != null) {
+                mainHandler.post(() -> callback.onRouteOptimized(result.optimizedPlaces.size(), result.totalRouteKm));
+            }
+        });
     }
 
     public void deleteTripPlace(TripPlace place) {
@@ -377,15 +673,44 @@ public class TripRepository {
     }
 
     public void addPackingItem(PackingItem item) {
-        AppDatabase.DATABASE_EXECUTOR.execute(() -> packingDao.insert(item));
+        AppDatabase.DATABASE_EXECUTOR.execute(() -> {
+            packingDao.insert(item);
+            TripCountdownWidgetProvider.refreshAllWidgets(appContext);
+        });
     }
 
     public void updatePackingItemPacked(long itemId, boolean isPacked) {
-        AppDatabase.DATABASE_EXECUTOR.execute(() -> packingDao.updatePacked(itemId, isPacked));
+        AppDatabase.DATABASE_EXECUTOR.execute(() -> {
+            packingDao.updatePacked(itemId, isPacked);
+            TripCountdownWidgetProvider.refreshAllWidgets(appContext);
+        });
     }
 
     public void deletePackingItem(PackingItem item) {
-        AppDatabase.DATABASE_EXECUTOR.execute(() -> packingDao.delete(item));
+        AppDatabase.DATABASE_EXECUTOR.execute(() -> {
+            packingDao.delete(item);
+            TripCountdownWidgetProvider.refreshAllWidgets(appContext);
+        });
+    }
+
+    public void applyPackingTemplate(long tripId, String templateType, PackingTemplateCallback callback) {
+        AppDatabase.DATABASE_EXECUTOR.execute(() -> {
+            List<String> templateNames = CityTravelGuideHelper.getPackingTemplateItems(templateType);
+            List<PackingItem> toInsert = new ArrayList<>();
+            for (String name : templateNames) {
+                if (packingDao.countByTripAndNameSync(tripId, name) == 0) {
+                    toInsert.add(new PackingItem(tripId, name, false, false));
+                }
+            }
+            if (!toInsert.isEmpty()) {
+                packingDao.insertAll(toInsert);
+                TripCountdownWidgetProvider.refreshAllWidgets(appContext);
+            }
+            final int added = toInsert.size();
+            if (callback != null) {
+                mainHandler.post(() -> callback.onTemplateApplied(added));
+            }
+        });
     }
 
     // --- Open-Meteo Weather & Smart Packing ---
@@ -526,7 +851,9 @@ public class TripRepository {
             }
         }
         String description = WeatherPackingHelper.getWeatherDescription(code);
-        return WeatherResult.success(tripId, isFarFuture, isPastTrip, infoNote, description, currentTemp, minTemp, maxTemp, code, true);
+        List<DailyForecastItem> dailyItems = parseDailyForecastItems(body.getDaily());
+        return WeatherResult.success(tripId, isFarFuture, isPastTrip, infoNote, description,
+                currentTemp, minTemp, maxTemp, code, true, dailyItems);
     }
 
     private WeatherResult buildForecastWeatherResult(long tripId, WeatherResponse body) {
@@ -566,7 +893,38 @@ public class TripRepository {
         }
         double avgTemp = (minTemp + maxTemp) / 2.0;
         String description = WeatherPackingHelper.getWeatherDescription(primaryCode);
-        return WeatherResult.success(tripId, false, false, "Varış Tarihleri Hava Tahmini", description, avgTemp, minTemp, maxTemp, primaryCode, false);
+        List<DailyForecastItem> dailyItems = parseDailyForecastItems(daily);
+        return WeatherResult.success(tripId, false, false, "Varış Tarihleri Hava Tahmini",
+                description, avgTemp, minTemp, maxTemp, primaryCode, false, dailyItems);
+    }
+
+    private List<DailyForecastItem> parseDailyForecastItems(WeatherResponse.DailyWeather daily) {
+        List<DailyForecastItem> list = new ArrayList<>();
+        if (daily == null || daily.getTime() == null) {
+            return list;
+        }
+        SimpleDateFormat inFmt = new SimpleDateFormat("yyyy-MM-dd", Locale.US);
+        SimpleDateFormat outFmt = new SimpleDateFormat("dd MMM", new Locale("tr", "TR"));
+        int size = daily.getTime().size();
+        for (int i = 0; i < size; i++) {
+            String rawDate = daily.getTime().get(i);
+            String label = rawDate;
+            try {
+                Date parsed = inFmt.parse(rawDate);
+                if (parsed != null) {
+                    label = outFmt.format(parsed);
+                }
+            } catch (Exception ignored) {
+            }
+            int code = (daily.getWeathercode() != null && i < daily.getWeathercode().size() && daily.getWeathercode().get(i) != null)
+                    ? daily.getWeathercode().get(i) : 0;
+            double minT = (daily.getTemperatureMin() != null && i < daily.getTemperatureMin().size() && daily.getTemperatureMin().get(i) != null)
+                    ? daily.getTemperatureMin().get(i) : 0.0;
+            double maxT = (daily.getTemperatureMax() != null && i < daily.getTemperatureMax().size() && daily.getTemperatureMax().get(i) != null)
+                    ? daily.getTemperatureMax().get(i) : 0.0;
+            list.add(new DailyForecastItem(label, minT, maxT, code, WeatherPackingHelper.getWeatherDescription(code)));
+        }
+        return list;
     }
 
     public static long toStartOfDayMillis(long millis) {
@@ -583,6 +941,40 @@ public class TripRepository {
 
     public interface TripCreatedCallback {
         void onTripCreated(long tripId);
+    }
+
+    public interface RouteOptimizedCallback {
+        void onRouteOptimized(int placeCount, double totalKm);
+    }
+
+    public interface PackingTemplateCallback {
+        void onTemplateApplied(int addedCount);
+    }
+
+    public static class RoadTripStopDraft {
+        public final City city;
+        public int nights;
+
+        public RoadTripStopDraft(City city, int nights) {
+            this.city = city;
+            this.nights = Math.max(1, nights);
+        }
+    }
+
+    public static class DailyForecastItem {
+        public final String dateLabel;
+        public final double minTemp;
+        public final double maxTemp;
+        public final int weatherCode;
+        public final String description;
+
+        public DailyForecastItem(String dateLabel, double minTemp, double maxTemp, int weatherCode, String description) {
+            this.dateLabel = dateLabel;
+            this.minTemp = minTemp;
+            this.maxTemp = maxTemp;
+            this.weatherCode = weatherCode;
+            this.description = description;
+        }
     }
 
     public static class SyncState {
@@ -630,6 +1022,7 @@ public class TripRepository {
         public final double maxTemp;
         public final int weatherCode;
         public final String errorMessage;
+        public final List<DailyForecastItem> dailyItems;
 
         private WeatherResult(long tripId,
                               Status status,
@@ -642,7 +1035,8 @@ public class TripRepository {
                               double minTemp,
                               double maxTemp,
                               int weatherCode,
-                              String errorMessage) {
+                              String errorMessage,
+                              List<DailyForecastItem> dailyItems) {
             this.tripId = tripId;
             this.status = status;
             this.isFarFuture = isFarFuture;
@@ -655,10 +1049,11 @@ public class TripRepository {
             this.maxTemp = maxTemp;
             this.weatherCode = weatherCode;
             this.errorMessage = errorMessage;
+            this.dailyItems = dailyItems != null ? dailyItems : new ArrayList<>();
         }
 
         public static WeatherResult loading(long tripId) {
-            return new WeatherResult(tripId, Status.LOADING, false, false, false, "", "", 0, 0, 0, 0, "");
+            return new WeatherResult(tripId, Status.LOADING, false, false, false, "", "", 0, 0, 0, 0, "", new ArrayList<>());
         }
 
         public static WeatherResult success(long tripId,
@@ -670,13 +1065,14 @@ public class TripRepository {
                                             double minTemp,
                                             double maxTemp,
                                             int weatherCode,
-                                            boolean isCurrentWeatherOnly) {
+                                            boolean isCurrentWeatherOnly,
+                                            List<DailyForecastItem> dailyItems) {
             return new WeatherResult(tripId, Status.SUCCESS, isFarFuture, isPastTrip, isCurrentWeatherOnly,
-                    infoNote, description, displayTemp, minTemp, maxTemp, weatherCode, "");
+                    infoNote, description, displayTemp, minTemp, maxTemp, weatherCode, "", dailyItems);
         }
 
         public static WeatherResult error(long tripId, String errorMessage) {
-            return new WeatherResult(tripId, Status.ERROR, false, false, false, "", "", 0, 0, 0, 0, errorMessage);
+            return new WeatherResult(tripId, Status.ERROR, false, false, false, "", "", 0, 0, 0, 0, errorMessage, new ArrayList<>());
         }
     }
 }

@@ -18,11 +18,13 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.tripmate.app.data.local.entity.Trip;
 import com.tripmate.app.data.local.entity.TripPlace;
+import com.tripmate.app.data.local.entity.TripStop;
 import com.tripmate.app.data.repository.TripRepository;
 import com.tripmate.app.databinding.DialogEditTripBinding;
 import com.tripmate.app.databinding.FragmentHomeBinding;
 import com.tripmate.app.ui.MainActivity;
 import com.tripmate.app.ui.detail.TripDetailFragment;
+import com.tripmate.app.utils.TransportHelper;
 import com.tripmate.app.viewmodel.TripViewModel;
 
 import java.text.NumberFormat;
@@ -30,8 +32,10 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Set;
 
 /**
  * Ana Ekran: En yakın aktif seyahat için Geri Sayım Kartı, varış hava durumu,
@@ -47,6 +51,8 @@ public class HomeFragment extends Fragment {
     private TripAdapter tripAdapter;
 
     private Trip activeTrip;
+    private List<Trip> latestTrips = new ArrayList<>();
+    private List<TripStop> latestStops = new ArrayList<>();
     private long observedActiveTripId = -1L;
     private LiveData<List<TripPlace>> activePlacesLiveData;
     private LiveData<Double> activeTotalExpenseLiveData;
@@ -133,14 +139,45 @@ public class HomeFragment extends Fragment {
                 tripViewModel.loadHomeWeatherIfNeeded(activeTrip, true);
             }
         });
+
+        binding.btnHeroIntercityNav.setOnClickListener(v -> {
+            if (activeTrip != null) {
+                TransportHelper.openIntercityNavigation(
+                        requireContext(),
+                        activeTrip.getOriginLat(), activeTrip.getOriginLon(),
+                        activeTrip.getLat(), activeTrip.getLon(),
+                        activeTrip.getCityName()
+                );
+            }
+        });
+
+        binding.cardTurkeyMap.setOnClickListener(v -> {
+            if (getActivity() instanceof MainActivity) {
+                ((MainActivity) getActivity()).openTurkeyMap();
+            }
+        });
+
+        binding.cardRoadTrip.setOnClickListener(v -> {
+            if (getActivity() instanceof MainActivity) {
+                ((MainActivity) getActivity()).openRoadTripPlanner();
+            }
+        });
     }
 
     private void observeTrips() {
+        tripViewModel.getAllStops().observe(getViewLifecycleOwner(), stops -> {
+            latestStops = stops != null ? stops : new ArrayList<>();
+            updateHomeMapCard();
+        });
+
         tripViewModel.getAllTrips().observe(getViewLifecycleOwner(), trips -> {
             if (binding == null) {
                 return;
             }
-            if (trips == null || trips.isEmpty()) {
+            latestTrips = trips != null ? trips : new ArrayList<>();
+            updateHomeMapCard();
+
+            if (latestTrips.isEmpty()) {
                 activeTrip = null;
                 observedActiveTripId = -1L;
                 binding.cardEmptyState.setVisibility(View.VISIBLE);
@@ -193,12 +230,45 @@ public class HomeFragment extends Fragment {
         });
     }
 
+    private void updateHomeMapCard() {
+        if (binding == null) {
+            return;
+        }
+        Set<String> uniqueCities = new HashSet<>();
+        for (Trip t : latestTrips) {
+            uniqueCities.addAll(TripRepository.extractNormalizedCityNames(t, latestStops));
+        }
+        int mapCount = Math.min(81, uniqueCities.size());
+        int mapPercent = Math.round((mapCount * 100f) / 81f);
+        binding.tvHomeMapSummary.setText("81 ilde " + mapCount + " il planlandı / gezildi (%" + mapPercent + ")");
+        binding.progressHomeMap.setProgress(mapCount);
+    }
+
     private void bindActiveTripHero(Trip trip) {
         binding.tvHeroCityName.setText(trip.getCityName());
         String dateRange = dateFormat.format(new Date(trip.getStartDateMillis()))
                 + " - "
                 + dateFormat.format(new Date(trip.getEndDateMillis()));
         binding.tvHeroDateRange.setText(dateRange);
+
+        // Kalkış → Varış rota ve kişi sayısı bilgisi
+        StringBuilder meta = new StringBuilder();
+        if (trip.getOriginCityName() != null && !trip.getOriginCityName().isEmpty()) {
+            meta.append(trip.getOriginCityName()).append(" → ").append(trip.getCityName());
+        }
+        if (trip.getDistanceKm() > 0) {
+            if (meta.length() > 0) meta.append(" • ");
+            meta.append("~").append(trip.getDistanceKm()).append(" km");
+        }
+        if (trip.getTransportType() != null && !trip.getTransportType().isEmpty()) {
+            if (meta.length() > 0) meta.append(" • ");
+            meta.append(trip.getTransportType());
+        }
+        if (meta.length() > 0) meta.append(" • ");
+        meta.append(trip.getTravelerCount()).append(" Kişi");
+
+        binding.layoutHeroRouteMeta.setVisibility(View.VISIBLE);
+        binding.tvHeroRouteMeta.setText(meta.toString());
 
         long todayStart = TripRepository.toStartOfDayMillis(System.currentTimeMillis());
         long startDay = TripRepository.toStartOfDayMillis(trip.getStartDateMillis());
@@ -379,9 +449,16 @@ public class HomeFragment extends Fragment {
                             selectedEnd[0],
                             budget,
                             trip.getLat(),
-                            trip.getLon()
+                            trip.getLon(),
+                            trip.getOriginCityName(),
+                            trip.getOriginLat(),
+                            trip.getOriginLon(),
+                            trip.getTransportType(),
+                            trip.getDistanceKm(),
+                            trip.getTravelerCount()
                     );
                     updated.setId(trip.getId());
+                    updated.setParticipantsCsv(trip.getParticipantsCsv());
                     tripViewModel.updateTrip(updated);
                     tripViewModel.loadHomeWeatherIfNeeded(updated, true);
                     Toast.makeText(requireContext(), "Seyahat güncellendi.", Toast.LENGTH_SHORT).show();

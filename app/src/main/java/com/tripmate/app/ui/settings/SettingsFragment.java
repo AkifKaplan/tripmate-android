@@ -4,6 +4,8 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -13,13 +15,17 @@ import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.tripmate.app.R;
+import com.tripmate.app.data.local.entity.City;
 import com.tripmate.app.data.repository.TripRepository;
 import com.tripmate.app.databinding.FragmentSettingsBinding;
 import com.tripmate.app.viewmodel.ExploreViewModel;
 import com.tripmate.app.viewmodel.TripViewModel;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
- * Ayarlar Ekranı: Karanlık/Aydınlık tema anahtarı (SharedPreferences + AppCompatDelegate)
+ * Ayarlar Ekranı: Karanlık/Aydınlık tema anahtarı, Varsayılan Kalkış Şehri seçimi
  * ve 81 il verisini yeniden senkronize etme seçeneği.
  */
 public class SettingsFragment extends Fragment {
@@ -27,6 +33,9 @@ public class SettingsFragment extends Fragment {
     private FragmentSettingsBinding binding;
     private TripViewModel tripViewModel;
     private ExploreViewModel exploreViewModel;
+
+    private List<City> citiesCache = new ArrayList<>();
+    private boolean originSpinnerBound = false;
 
     @Nullable
     @Override
@@ -45,6 +54,7 @@ public class SettingsFragment extends Fragment {
         exploreViewModel = new ViewModelProvider(requireActivity()).get(ExploreViewModel.class);
 
         setupDarkModeToggle();
+        setupDefaultOriginCitySelector();
         setupCitySync();
     }
 
@@ -57,6 +67,52 @@ public class SettingsFragment extends Fragment {
             AppCompatDelegate.setDefaultNightMode(
                     isChecked ? AppCompatDelegate.MODE_NIGHT_YES : AppCompatDelegate.MODE_NIGHT_NO
             );
+        });
+    }
+
+    private void setupDefaultOriginCitySelector() {
+        exploreViewModel.getAllCities().observe(getViewLifecycleOwner(), cities -> {
+            if (binding == null || cities == null || cities.isEmpty()) {
+                return;
+            }
+            if (originSpinnerBound && citiesCache.size() == cities.size()) {
+                return;
+            }
+            citiesCache = new ArrayList<>(cities);
+            List<String> names = new ArrayList<>();
+            int savedId = exploreViewModel.getDefaultOriginCityId();
+            int selectedPos = 0;
+
+            for (int i = 0; i < citiesCache.size(); i++) {
+                City c = citiesCache.get(i);
+                names.add(c.getName() + " (" + c.getRegion() + ")");
+                if (c.getId() == savedId) {
+                    selectedPos = i;
+                }
+            }
+
+            ArrayAdapter<String> adapter = new ArrayAdapter<>(
+                    requireContext(),
+                    android.R.layout.simple_spinner_item,
+                    names
+            );
+            adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+            binding.spinnerDefaultOriginCity.setAdapter(adapter);
+            binding.spinnerDefaultOriginCity.setSelection(selectedPos, false);
+            originSpinnerBound = true;
+
+            binding.spinnerDefaultOriginCity.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+                @Override
+                public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                    if (position >= 0 && position < citiesCache.size()) {
+                        exploreViewModel.setDefaultOriginCityId(citiesCache.get(position).getId());
+                    }
+                }
+
+                @Override
+                public void onNothingSelected(AdapterView<?> parent) {
+                }
+            });
         });
     }
 
@@ -108,6 +164,7 @@ public class SettingsFragment extends Fragment {
     @Override
     public void onDestroyView() {
         super.onDestroyView();
+        originSpinnerBound = false;
         binding = null;
     }
 }

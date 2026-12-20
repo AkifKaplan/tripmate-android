@@ -26,15 +26,24 @@ public class Expense {
     private String category;
     private double amount;
 
+    // v3: Grup harcama bölüşümü için ödeyen kişi adı
+    private String paidBy = "Ben";
+
     public Expense() {
     }
 
     @Ignore
     public Expense(long tripId, String title, String category, double amount) {
+        this(tripId, title, category, amount, "Ben");
+    }
+
+    @Ignore
+    public Expense(long tripId, String title, String category, double amount, String paidBy) {
         this.tripId = tripId;
         this.title = title;
         this.category = category;
         this.amount = amount;
+        this.paidBy = (paidBy != null && !paidBy.trim().isEmpty()) ? paidBy.trim() : "Ben";
     }
 
     public long getId() {
@@ -75,5 +84,13 @@ public class Expense {
 
     public void setAmount(double amount) {
         this.amount = amount;
+    }
+
+    public String getPaidBy() {
+        return (paidBy != null && !paidBy.trim().isEmpty()) ? paidBy.trim() : "Ben";
+    }
+
+    public void setPaidBy(String paidBy) {
+        this.paidBy = (paidBy != null && !paidBy.trim().isEmpty()) ? paidBy.trim() : "Ben";
     }
 }

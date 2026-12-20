@@ -58,6 +58,7 @@
                 android:progress="0"
                 android:progressTint="@color/tm_primary" />
 
+            <!-- Primary Row: Optimize Route & Add Place -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -65,15 +66,17 @@
                 android:orientation="horizontal">
 
                 <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnSharePlan"
-                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:id="@+id/btnOptimizeRoute"
+                    style="@style/Widget.Material3.Button.TonalButton"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="6dp"
                     android:layout_weight="1"
-                    android:text="@string/share_plan"
+                    android:text="Rotayı Sırala"
+                    android:textSize="12sp"
                     app:cornerRadius="10dp"
-                    app:icon="@drawable/ic_share" />
+                    app:icon="@drawable/ic_route"
+                    app:iconSize="18dp" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnAddPlace"
@@ -82,9 +85,72 @@
                     android:layout_marginStart="6dp"
                     android:layout_weight="1"
                     android:text="@string/add_place"
+                    android:textSize="12sp"
                     app:cornerRadius="10dp"
-                    app:icon="@drawable/ic_add" />
+                    app:icon="@drawable/ic_add"
+                    app:iconSize="18dp" />
             </LinearLayout>
+
+            <!-- Secondary Row: Share Text & Export PDF -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnSharePlan"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="0dp"
+                    android:layout_height="40dp"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:text="@string/share_plan"
+                    android:textSize="12sp"
+                    app:cornerRadius="10dp"
+                    app:icon="@drawable/ic_share"
+                    app:iconSize="16dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnExportPdf"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="0dp"
+                    android:layout_height="40dp"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:text="PDF Plan"
+                    android:textSize="12sp"
+                    app:cornerRadius="10dp"
+                    app:icon="@drawable/ic_pdf"
+                    app:iconSize="16dp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvTourStopsBanner"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="@color/tm_primary_container"
+                android:padding="8dp"
+                android:textColor="@color/tm_on_primary_container"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/tvPlanTransitGuide"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@color/tm_surface_variant"
+                android:padding="8dp"
+                android:text="Ulaşım Kartı: İstanbulkart • Acil: 112"
+                android:textColor="@color/tm_on_surface_variant"
+                android:textSize="11sp" />
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 

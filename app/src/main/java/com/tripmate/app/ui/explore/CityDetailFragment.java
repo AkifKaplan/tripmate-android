@@ -17,44 +17,59 @@ import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
-import com.tripmate.app.utils.CityPhotos;
-import com.tripmate.app.utils.PlacePhotos;
-import com.tripmate.app.databinding.ItemPopularPlaceBinding;
 import com.tripmate.app.R;
 import com.tripmate.app.data.local.entity.City;
 import com.tripmate.app.data.remote.model.CityDto;
 import com.tripmate.app.data.repository.TripRepository;
 import com.tripmate.app.databinding.FragmentCityDetailBinding;
+import com.tripmate.app.databinding.ItemPopularPlaceBinding;
 import com.tripmate.app.ui.MainActivity;
 import com.tripmate.app.ui.detail.TripDetailFragment;
 import com.tripmate.app.utils.AssetJsonHelper;
+import com.tripmate.app.utils.CityPhotos;
+import com.tripmate.app.utils.CityTravelGuideHelper;
+import com.tripmate.app.utils.PlacePhotos;
+import com.tripmate.app.utils.TransportHelper;
 import com.tripmate.app.viewmodel.ExploreViewModel;
 
 import java.text.NumberFormat;
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 
 /**
- * Şehir Detay Ekranı: Şehir bilgileri, popüler mekanlar ve otomatik bütçe hesaplı "Seyahat Planla" formu.
+ * Şehir Detay Ekranı: Kalkış şehri, mesafe & süre hesabı, kişi sayısı,
+ * popüler mekanlar (büyütme önizlemeli) ve otomatik bütçe hesaplı "Seyahat Planla" formu.
  */
 public class CityDetailFragment extends Fragment {
 
     private static final String ARG_CITY_ID = "arg_city_id";
     private static final Locale TR_LOCALE = new Locale("tr", "TR");
 
-    private static final String[] TRANSPORT_TYPES = {"Uçak", "Otobüs", "Tren", "Özel Araç"};
-    private static final double[] DEFAULT_TRANSPORT_COSTS = {2500.0, 900.0, 750.0, 1800.0};
+    private static final String[] TRANSPORT_TYPES = {
+            TransportHelper.TYPE_FLIGHT,
+            TransportHelper.TYPE_BUS,
+            TransportHelper.TYPE_TRAIN,
+            TransportHelper.TYPE_CAR
+    };
 
     private FragmentCityDetailBinding binding;
     private ExploreViewModel exploreViewModel;
 
     private int cityId;
     private City currentCity;
+    private City selectedOriginCity;
+    private List<City> allCitiesList = new ArrayList<>();
+
     private long startDateMillis;
     private long endDateMillis;
+    private int travelerCount = 1;
+    private int calculatedDistanceKm = 0;
+    private boolean isUpdatingTransportCostProgrammatically = false;
+    private boolean originSpinnerInitialized = false;
 
     private final SimpleDateFormat dateFormat = new SimpleDateFormat("dd MMM yyyy", TR_LOCALE);
     private final NumberFormat currencyFormat = NumberFormat.getNumberInstance(TR_LOCALE);
@@ -105,14 +120,44 @@ public class CityDetailFragment extends Fragment {
         );
 
         setupPlannerControls();
+        observeCities();
         observeCity();
     }
 
     private void setupPlannerControls() {
         updateDateButtons();
+        binding.tvTravelerCount.setText(String.valueOf(travelerCount));
 
         binding.btnSelectStartDate.setOnClickListener(v -> showDatePicker(true));
         binding.btnSelectEndDate.setOnClickListener(v -> showDatePicker(false));
+
+        binding.btnTravelerMinus.setOnClickListener(v -> {
+            if (travelerCount > 1) {
+                travelerCount--;
+                binding.tvTravelerCount.setText(String.valueOf(travelerCount));
+                recalculateRouteAndTransportCost(true);
+            }
+        });
+
+        binding.btnTravelerPlus.setOnClickListener(v -> {
+            if (travelerCount < 10) {
+                travelerCount++;
+                binding.tvTravelerCount.setText(String.valueOf(travelerCount));
+                recalculateRouteAndTransportCost(true);
+            }
+        });
+
+        binding.btnOpenIntercityRoute.setOnClickListener(v -> {
+            if (currentCity == null) {
+                return;
+            }
+            double oLat = selectedOriginCity != null ? selectedOriginCity.getLat() : 0.0;
+            double oLon = selectedOriginCity != null ? selectedOriginCity.getLon() : 0.0;
+            TransportHelper.openIntercityNavigation(
+                    requireContext(), oLat, oLon,
+                    currentCity.getLat(), currentCity.getLon(), currentCity.getName()
+            );
+        });
 
         ArrayAdapter<String> transportAdapter = new ArrayAdapter<>(
                 requireContext(),
@@ -125,10 +170,7 @@ public class CityDetailFragment extends Fragment {
         binding.spinnerTransportType.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                if (position >= 0 && position < DEFAULT_TRANSPORT_COSTS.length) {
-                    binding.etTransportCost.setText(String.valueOf((int) DEFAULT_TRANSPORT_COSTS[position]));
-                    updateBudgetPreview();
-                }
+                recalculateRouteAndTransportCost(true);
             }
 
             @Override
@@ -143,7 +185,9 @@ public class CityDetailFragment extends Fragment {
 
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
-                updateBudgetPreview();
+                if (!isUpdatingTransportCostProgrammatically) {
+                    updateBudgetPreview();
+                }
             }
 
             @Override
@@ -158,6 +202,56 @@ public class CityDetailFragment extends Fragment {
         });
 
         binding.btnCreateTrip.setOnClickListener(v -> createTrip());
+    }
+
+    private void observeCities() {
+        exploreViewModel.getAllCities().observe(getViewLifecycleOwner(), cities -> {
+            if (binding == null || cities == null || cities.isEmpty()) {
+                return;
+            }
+            if (originSpinnerInitialized && allCitiesList.size() == cities.size()) {
+                return;
+            }
+            allCitiesList = new ArrayList<>(cities);
+            List<String> cityNames = new ArrayList<>();
+            int defaultOriginId = exploreViewModel.getDefaultOriginCityId();
+            int defaultIndex = 0;
+
+            for (int i = 0; i < allCitiesList.size(); i++) {
+                City c = allCitiesList.get(i);
+                cityNames.add(c.getName() + " (" + c.getRegion() + ")");
+                if (c.getId() == defaultOriginId) {
+                    defaultIndex = i;
+                }
+            }
+
+            ArrayAdapter<String> originAdapter = new ArrayAdapter<>(
+                    requireContext(),
+                    android.R.layout.simple_spinner_item,
+                    cityNames
+            );
+            originAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+            binding.spinnerOriginCity.setAdapter(originAdapter);
+            binding.spinnerOriginCity.setSelection(defaultIndex, false);
+            selectedOriginCity = allCitiesList.get(defaultIndex);
+            originSpinnerInitialized = true;
+
+            binding.spinnerOriginCity.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+                @Override
+                public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                    if (position >= 0 && position < allCitiesList.size()) {
+                        selectedOriginCity = allCitiesList.get(position);
+                        recalculateRouteAndTransportCost(true);
+                    }
+                }
+
+                @Override
+                public void onNothingSelected(AdapterView<?> parent) {
+                }
+            });
+
+            recalculateRouteAndTransportCost(true);
+        });
     }
 
     private void observeCity() {
@@ -196,8 +290,60 @@ public class CityDetailFragment extends Fragment {
                 binding.popularPlacesContainer.addView(row.getRoot());
             }
 
-            updateBudgetPreview();
+            CityTravelGuideHelper.TransitGuide guide = CityTravelGuideHelper.getGuideForCity(city.getName());
+            binding.tvTransitCardName.setText(guide.cardName);
+            binding.tvTransitTip.setText(guide.transitTip);
+            binding.tvEmergencyInfo.setText(guide.emergencyInfo);
+
+            recalculateRouteAndTransportCost(true);
         });
+    }
+
+    private void recalculateRouteAndTransportCost(boolean updateCostField) {
+        if (currentCity == null || binding == null) {
+            return;
+        }
+        String transportType = getSelectedTransportType();
+
+        if (selectedOriginCity != null) {
+            calculatedDistanceKm = TransportHelper.calculateRoadDistanceKm(
+                    selectedOriginCity.getLat(), selectedOriginCity.getLon(),
+                    currentCity.getLat(), currentCity.getLon()
+            );
+            boolean isYht = TransportHelper.isYhtCorridor(selectedOriginCity.getId(), currentCity.getId());
+            String duration = TransportHelper.estimateDurationText(calculatedDistanceKm, transportType, isYht);
+
+            if (calculatedDistanceKm == 0) {
+                binding.tvRouteDistanceSummary.setText(selectedOriginCity.getName() + " (Şehir içi)");
+            } else {
+                binding.tvRouteDistanceSummary.setText(
+                        selectedOriginCity.getName() + " → " + currentCity.getName()
+                                + " • ~" + calculatedDistanceKm + " km (" + duration + ")"
+                );
+            }
+            binding.tvRouteSmartAdvice.setText(
+                    TransportHelper.buildSmartAdvice(
+                            selectedOriginCity.getId(), currentCity.getId(),
+                            calculatedDistanceKm, transportType
+                    )
+            );
+
+            if (updateCostField) {
+                double estimatedTransport = TransportHelper.estimateRoundTripCost(
+                        calculatedDistanceKm, transportType, travelerCount
+                );
+                isUpdatingTransportCostProgrammatically = true;
+                binding.etTransportCost.setText(String.valueOf((long) estimatedTransport));
+                isUpdatingTransportCostProgrammatically = false;
+            }
+        }
+        updateBudgetPreview();
+    }
+
+    private String getSelectedTransportType() {
+        return binding.spinnerTransportType.getSelectedItem() != null
+                ? binding.spinnerTransportType.getSelectedItem().toString()
+                : TransportHelper.TYPE_BUS;
     }
 
     private void showDatePicker(boolean isStart) {
@@ -260,15 +406,21 @@ public class CityDetailFragment extends Fragment {
         long days = TripRepository.calculateTripDays(startDateMillis, endDateMillis);
         double transportCost = parseTransportCost();
         double totalBudget = TripRepository.calculateEstimatedBudget(
-                currentCity, startDateMillis, endDateMillis, transportCost
+                currentCity, startDateMillis, endDateMillis, transportCost, travelerCount
         );
+        double perPerson = totalBudget / Math.max(1, travelerCount);
+        int rooms = (int) Math.ceil(travelerCount / 2.0);
+
         String summary = String.format(
                 TR_LOCALE,
-                "Süre: %d gün\nTahmini Toplam Bütçe: %s TL\n(%d gün × %s TL konaklama/yemek + %s TL ulaşım)",
+                "Süre: %d gün • %d kişi (%d oda)\nTahmini Toplam Bütçe: %s TL (Kişi başı: %s TL)\n(Otel: %s TL + Yemek: %s TL + Ulaşım: %s TL)",
                 days,
+                travelerCount,
+                rooms,
                 currencyFormat.format(totalBudget),
-                days,
-                currencyFormat.format(currentCity.getAvgHotelCost() + currentCity.getAvgFoodCost()),
+                currencyFormat.format(perPerson),
+                currencyFormat.format(days * currentCity.getAvgHotelCost() * rooms),
+                currencyFormat.format(days * currentCity.getAvgFoodCost() * travelerCount),
                 currencyFormat.format(transportCost)
         );
         binding.tvBudgetPreview.setText(summary);
@@ -280,16 +432,17 @@ public class CityDetailFragment extends Fragment {
         }
         binding.btnCreateTrip.setEnabled(false);
         double transportCost = parseTransportCost();
-        String transportType = binding.spinnerTransportType.getSelectedItem() != null
-                ? binding.spinnerTransportType.getSelectedItem().toString()
-                : "Ulaşım";
+        String transportType = getSelectedTransportType();
 
         exploreViewModel.createTripFromCity(
                 currentCity,
+                selectedOriginCity,
                 startDateMillis,
                 endDateMillis,
                 transportCost,
                 transportType,
+                calculatedDistanceKm,
+                travelerCount,
                 tripId -> {
                     if (!isAdded()) {
                         return;
@@ -310,6 +463,7 @@ public class CityDetailFragment extends Fragment {
     @Override
     public void onDestroyView() {
         super.onDestroyView();
+        originSpinnerInitialized = false;
         binding = null;
     }
 }

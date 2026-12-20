@@ -28,13 +28,33 @@
                 android:orientation="vertical"
                 android:padding="16dp">
 
-                <TextView
-                    android:layout_width="wrap_content"
+                <LinearLayout
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Bütçe Özeti"
-                    android:textColor="@color/tm_on_surface"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Bütçe Özeti"
+                        android:textColor="@color/tm_on_surface"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvPerPersonSummary"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@color/tm_primary_container"
+                        android:paddingHorizontal="8dp"
+                        android:paddingVertical="3dp"
+                        android:text="1 Kişi • 0 TL/kişi"
+                        android:textColor="@color/tm_on_primary_container"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -126,25 +146,133 @@
                     android:progress="0"
                     android:progressTint="@color/tm_primary" />
 
-                <!-- Category Breakdown -->
+                <!-- Over-budget Warning Banner -->
+                <TextView
+                    android:id="@+id/tvBudgetOverWarning"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="#20DC2626"
+                    android:padding="8dp"
+                    android:text="Uyarı: Tahmini bütçe aşıldı!"
+                    android:textColor="@color/tm_error"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:visibility="gone" />
+
+                <!-- Visual Category Breakdown Chart -->
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="14dp"
-                    android:text="Kategori Bazlı Kırılım"
+                    android:layout_marginTop="16dp"
+                    android:text="Kategori Bazlı Dağılım"
                     android:textColor="@color/tm_on_surface"
                     android:textSize="13sp"
                     android:textStyle="bold" />
 
-                <TextView
-                    android:id="@+id/tvCategoryBreakdown"
+                <!-- Ulaşım -->
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
-                    android:lineSpacingExtra="4dp"
-                    android:text="Ulaşım: 0 TL • Konaklama: 0 TL\nYemek: 0 TL • Diğer: 0 TL"
-                    android:textColor="@color/tm_on_surface_variant"
-                    android:textSize="13sp" />
+                    android:layout_marginTop="8dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvCatTransportLabel"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Ulaşım: 0 TL (%0)"
+                        android:textColor="@color/tm_on_surface_variant"
+                        android:textSize="12sp" />
+
+                    <ProgressBar
+                        android:id="@+id/barCatTransport"
+                        style="?android:attr/progressBarStyleHorizontal"
+                        android:layout_width="match_parent"
+                        android:layout_height="6dp"
+                        android:layout_marginTop="3dp"
+                        android:max="100"
+                        android:progress="0"
+                        android:progressTint="#0F766E" />
+                </LinearLayout>
+
+                <!-- Konaklama -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvCatHotelLabel"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Konaklama: 0 TL (%0)"
+                        android:textColor="@color/tm_on_surface_variant"
+                        android:textSize="12sp" />
+
+                    <ProgressBar
+                        android:id="@+id/barCatHotel"
+                        style="?android:attr/progressBarStyleHorizontal"
+                        android:layout_width="match_parent"
+                        android:layout_height="6dp"
+                        android:layout_marginTop="3dp"
+                        android:max="100"
+                        android:progress="0"
+                        android:progressTint="#2563EB" />
+                </LinearLayout>
+
+                <!-- Yemek -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvCatFoodLabel"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Yemek: 0 TL (%0)"
+                        android:textColor="@color/tm_on_surface_variant"
+                        android:textSize="12sp" />
+
+                    <ProgressBar
+                        android:id="@+id/barCatFood"
+                        style="?android:attr/progressBarStyleHorizontal"
+                        android:layout_width="match_parent"
+                        android:layout_height="6dp"
+                        android:layout_marginTop="3dp"
+                        android:max="100"
+                        android:progress="0"
+                        android:progressTint="#D97706" />
+                </LinearLayout>
+
+                <!-- Diğer -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvCatOtherLabel"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Diğer: 0 TL (%0)"
+                        android:textColor="@color/tm_on_surface_variant"
+                        android:textSize="12sp" />
+
+                    <ProgressBar
+                        android:id="@+id/barCatOther"
+                        style="?android:attr/progressBarStyleHorizontal"
+                        android:layout_width="match_parent"
+                        android:layout_height="6dp"
+                        android:layout_marginTop="3dp"
+                        android:max="100"
+                        android:progress="0"
+                        android:progressTint="#7C3AED" />
+                </LinearLayout>
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnAddExpense"
@@ -154,6 +282,72 @@
                     android:text="@string/add_expense"
                     app:cornerRadius="10dp"
                     app:icon="@drawable/ic_add" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Group Expense Split Card -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardGroupSplit"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            app:cardBackgroundColor="@color/tm_surface"
+            app:cardCornerRadius="16dp"
+            app:strokeColor="@color/tm_outline"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Grup Hesaplaşma Özeti"
+                        android:textColor="@color/tm_on_surface"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnEditParticipants"
+                        style="@style/Widget.Material3.Button.TextButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="34dp"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:minWidth="0dp"
+                        android:paddingHorizontal="8dp"
+                        android:text="Kişileri Düzenle"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvSplitParticipants"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="Katılımcılar: Ben"
+                    android:textColor="@color/tm_on_surface_variant"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/tvSplitSummary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:lineSpacingExtra="4dp"
+                    android:text="Grup harcamaları eklendikçe kim kime ne kadar ödeyecek burada otomatik hesaplanır."
+                    android:textColor="@color/tm_on_surface"
+                    android:textSize="13sp" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 

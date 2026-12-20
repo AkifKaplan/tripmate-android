@@ -22,6 +22,8 @@ import com.tripmate.app.ui.detail.TripDetailFragment;
 import com.tripmate.app.ui.explore.CityDetailFragment;
 import com.tripmate.app.ui.explore.ExploreFragment;
 import com.tripmate.app.ui.home.HomeFragment;
+import com.tripmate.app.ui.map.TurkeyMapFragment;
+import com.tripmate.app.ui.roadtrip.RoadTripFragment;
 import com.tripmate.app.ui.settings.SettingsFragment;
 
 /**
@@ -139,6 +141,22 @@ public class MainActivity extends AppCompatActivity {
                 .beginTransaction()
                 .replace(R.id.fragmentContainer, TripDetailFragment.newInstance(tripId, initialTab))
                 .addToBackStack("trip_detail")
+                .commit();
+    }
+
+    public void openTurkeyMap() {
+        getSupportFragmentManager()
+                .beginTransaction()
+                .replace(R.id.fragmentContainer, new TurkeyMapFragment())
+                .addToBackStack("turkey_map")
+                .commit();
+    }
+
+    public void openRoadTripPlanner() {
+        getSupportFragmentManager()
+                .beginTransaction()
+                .replace(R.id.fragmentContainer, new RoadTripFragment())
+                .addToBackStack("road_trip")
                 .commit();
     }
 }

@@ -22,16 +22,19 @@ import com.tripmate.app.data.local.entity.Trip;
 import com.tripmate.app.data.repository.TripRepository;
 import com.tripmate.app.databinding.DialogAddPackingBinding;
 import com.tripmate.app.databinding.FragmentPackingBinding;
+import com.tripmate.app.databinding.ItemDailyWeatherBinding;
 import com.tripmate.app.databinding.ItemPackingBinding;
+import com.tripmate.app.utils.CityTravelGuideHelper;
 import com.tripmate.app.viewmodel.TripViewModel;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
 
 /**
- * Valiz & Hazırlık Alt Modülü: Standart eşyalar + Open-Meteo kaynaklı hava durumu önerileri
- * (CheckBox + ProgressBar) ve '+ Eşya Ekle' dialogu.
+ * Valiz & Hazırlık Alt Modülü: Çok günlük Open-Meteo hava durumu şeridi,
+ * standart eşyalar + hava durumu kaynaklı öneriler (CheckBox + ProgressBar) ve '+ Eşya Ekle'.
  */
 public class PackingFragment extends Fragment {
 
@@ -41,6 +44,7 @@ public class PackingFragment extends Fragment {
     private FragmentPackingBinding binding;
     private TripViewModel tripViewModel;
     private PackingAdapter packingAdapter;
+    private DailyWeatherAdapter dailyWeatherAdapter;
 
     private long tripId;
     private Trip currentTrip;
@@ -87,11 +91,21 @@ public class PackingFragment extends Fragment {
                 tripViewModel.deletePackingItem(item);
             }
         });
-
         binding.rvPackingItems.setLayoutManager(new LinearLayoutManager(requireContext()));
         binding.rvPackingItems.setAdapter(packingAdapter);
 
+        dailyWeatherAdapter = new DailyWeatherAdapter();
+        binding.rvDailyWeather.setLayoutManager(
+                new LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
+        );
+        binding.rvDailyWeather.setAdapter(dailyWeatherAdapter);
+
         binding.btnAddPackingItem.setOnClickListener(v -> showAddPackingDialog());
+        binding.chipTemplateSea.setOnClickListener(v -> applyTemplate(CityTravelGuideHelper.TEMPLATE_SEA));
+        binding.chipTemplateNature.setOnClickListener(v -> applyTemplate(CityTravelGuideHelper.TEMPLATE_NATURE));
+        binding.chipTemplateCulture.setOnClickListener(v -> applyTemplate(CityTravelGuideHelper.TEMPLATE_CULTURE));
+        binding.chipTemplateWinter.setOnClickListener(v -> applyTemplate(CityTravelGuideHelper.TEMPLATE_WINTER));
+
         binding.btnPackingWeatherRetry.setOnClickListener(v -> {
             if (currentTrip != null) {
                 tripViewModel.loadDetailWeatherIfNeeded(currentTrip, true);
@@ -99,6 +113,16 @@ public class PackingFragment extends Fragment {
         });
 
         observeData();
+    }
+
+    private void applyTemplate(String templateType) {
+        tripViewModel.applyPackingTemplate(tripId, templateType, addedCount -> {
+            if (!isAdded()) return;
+            String msg = addedCount > 0
+                    ? templateType + " şablonundan " + addedCount + " eşya eklendi."
+                    : templateType + " şablonundaki eşyalar zaten listende var.";
+            Toast.makeText(requireContext(), msg, Toast.LENGTH_SHORT).show();
+        });
     }
 
     private void observeData() {
@@ -166,6 +190,14 @@ public class PackingFragment extends Fragment {
                                 ? result.infoNote
                                 : "Varış hava durumuna göre önerilen eşyalar otomatik eklendi.")
                 );
+
+                // Çok günlük hava durumu şeridi
+                if (result.dailyItems != null && !result.dailyItems.isEmpty() && !result.isFarFuture) {
+                    binding.rvDailyWeather.setVisibility(View.VISIBLE);
+                    dailyWeatherAdapter.setItems(result.dailyItems);
+                } else {
+                    binding.rvDailyWeather.setVisibility(View.GONE);
+                }
             }
         });
     }
@@ -194,6 +226,47 @@ public class PackingFragment extends Fragment {
     public void onDestroyView() {
         super.onDestroyView();
         binding = null;
+    }
+
+    private static class DailyWeatherAdapter extends RecyclerView.Adapter<DailyWeatherAdapter.DayViewHolder> {
+
+        private List<TripRepository.DailyForecastItem> items = new ArrayList<>();
+
+        void setItems(List<TripRepository.DailyForecastItem> newItems) {
+            this.items = newItems != null ? new ArrayList<>(newItems) : new ArrayList<>();
+            notifyDataSetChanged();
+        }
+
+        @NonNull
+        @Override
+        public DayViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+            ItemDailyWeatherBinding b = ItemDailyWeatherBinding.inflate(
+                    LayoutInflater.from(parent.getContext()), parent, false
+            );
+            return new DayViewHolder(b);
+        }
+
+        @Override
+        public void onBindViewHolder(@NonNull DayViewHolder holder, int position) {
+            TripRepository.DailyForecastItem item = items.get(position);
+            holder.b.tvDayDate.setText(item.dateLabel);
+            holder.b.tvDayTemps.setText(String.format(TR_LOCALE, "%.0f° / %.0f°", item.maxTemp, item.minTemp));
+            holder.b.tvDayDesc.setText(item.description);
+        }
+
+        @Override
+        public int getItemCount() {
+            return items.size();
+        }
+
+        static class DayViewHolder extends RecyclerView.ViewHolder {
+            final ItemDailyWeatherBinding b;
+
+            DayViewHolder(ItemDailyWeatherBinding b) {
+                super(b.getRoot());
+                this.b = b;
+            }
+        }
     }
 
     private static class PackingAdapter extends ListAdapter<PackingItem, PackingAdapter.PackingViewHolder> {

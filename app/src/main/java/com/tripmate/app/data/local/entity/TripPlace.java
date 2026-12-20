@@ -29,6 +29,12 @@ public class TripPlace {
     private boolean isVisited;
     private String note;
 
+    // v2: Gün bazlı program, zaman dilimi, rota sırası ve kişisel anı fotoğrafı
+    private int dayNumber = 1;
+    private String timeSlot = "Sabah";
+    private int sortOrder = 0;
+    private String memoryPhotoPath = "";
+
     public TripPlace() {
     }
 
@@ -40,6 +46,21 @@ public class TripPlace {
                      double lon,
                      boolean isVisited,
                      String note) {
+        this(tripId, name, imageUrl, lat, lon, isVisited, note, 1, "Sabah", 0, "");
+    }
+
+    @Ignore
+    public TripPlace(long tripId,
+                     String name,
+                     String imageUrl,
+                     double lat,
+                     double lon,
+                     boolean isVisited,
+                     String note,
+                     int dayNumber,
+                     String timeSlot,
+                     int sortOrder,
+                     String memoryPhotoPath) {
         this.tripId = tripId;
         this.name = name;
         this.imageUrl = imageUrl;
@@ -47,6 +68,10 @@ public class TripPlace {
         this.lon = lon;
         this.isVisited = isVisited;
         this.note = note;
+        this.dayNumber = Math.max(1, dayNumber);
+        this.timeSlot = timeSlot != null && !timeSlot.isEmpty() ? timeSlot : "Sabah";
+        this.sortOrder = sortOrder;
+        this.memoryPhotoPath = memoryPhotoPath != null ? memoryPhotoPath : "";
     }
 
     public long getId() {
@@ -111,5 +136,37 @@ public class TripPlace {
 
     public void setNote(String note) {
         this.note = note;
+    }
+
+    public int getDayNumber() {
+        return Math.max(1, dayNumber);
+    }
+
+    public void setDayNumber(int dayNumber) {
+        this.dayNumber = Math.max(1, dayNumber);
+    }
+
+    public String getTimeSlot() {
+        return timeSlot != null && !timeSlot.isEmpty() ? timeSlot : "Sabah";
+    }
+
+    public void setTimeSlot(String timeSlot) {
+        this.timeSlot = timeSlot != null && !timeSlot.isEmpty() ? timeSlot : "Sabah";
+    }
+
+    public int getSortOrder() {
+        return sortOrder;
+    }
+
+    public void setSortOrder(int sortOrder) {
+        this.sortOrder = sortOrder;
+    }
+
+    public String getMemoryPhotoPath() {
+        return memoryPhotoPath != null ? memoryPhotoPath : "";
+    }
+
+    public void setMemoryPhotoPath(String memoryPhotoPath) {
+        this.memoryPhotoPath = memoryPhotoPath != null ? memoryPhotoPath : "";
     }
 }

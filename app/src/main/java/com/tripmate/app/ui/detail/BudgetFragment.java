@@ -1,10 +1,12 @@
 package com.tripmate.app.ui.detail;
 
+import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
+import android.widget.EditText;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -24,6 +26,7 @@ import com.tripmate.app.data.local.entity.Trip;
 import com.tripmate.app.databinding.DialogAddExpenseBinding;
 import com.tripmate.app.databinding.FragmentBudgetBinding;
 import com.tripmate.app.databinding.ItemExpenseBinding;
+import com.tripmate.app.utils.ExpenseSplitHelper;
 import com.tripmate.app.viewmodel.TripViewModel;
 
 import java.text.NumberFormat;
@@ -34,7 +37,7 @@ import java.util.Objects;
 
 /**
  * Bütçe & Harcama Alt Modülü: Tahmini bütçe vs. yapılan harcamalar,
- * kategori bazlı kırılım (Ulaşım, Konaklama, Yemek, Diğer) ve Spinner ile '+ Harcama Ekle'.
+ * kişi başı maliyet, görsel kategori dağılım grafiği, bütçe aşım uyarısı ve Spinner ile '+ Harcama Ekle'.
  */
 public class BudgetFragment extends Fragment {
 
@@ -89,6 +92,7 @@ public class BudgetFragment extends Fragment {
         binding.rvExpenses.setAdapter(expenseAdapter);
 
         binding.btnAddExpense.setOnClickListener(v -> showAddExpenseDialog());
+        binding.btnEditParticipants.setOnClickListener(v -> showEditParticipantsDialog());
 
         observeData();
     }
@@ -114,6 +118,8 @@ public class BudgetFragment extends Fragment {
             return;
         }
         double estimated = currentTrip != null ? currentTrip.getEstimatedBudget() : 0.0;
+        int travelers = currentTrip != null ? currentTrip.getTravelerCount() : 1;
+
         double totalSpent = 0.0;
         double transportSum = 0.0;
         double hotelSum = 0.0;
@@ -135,29 +141,121 @@ public class BudgetFragment extends Fragment {
         }
 
         double remaining = estimated - totalSpent;
+        double perPersonEstimated = estimated / Math.max(1, travelers);
+        binding.tvPerPersonSummary.setText(
+                travelers + " Kişi • " + currencyFormat.format(perPersonEstimated) + " TL/kişi"
+        );
+
         binding.tvEstimatedBudget.setText(currencyFormat.format(estimated) + " TL");
         binding.tvSpentBudget.setText(currencyFormat.format(totalSpent) + " TL");
         binding.tvRemainingBudget.setText(currencyFormat.format(remaining) + " TL");
 
-        int remainingColor = remaining < 0
+        boolean isOverBudget = remaining < 0;
+        int remainingColor = isOverBudget
                 ? ContextCompat.getColor(requireContext(), R.color.tm_error)
                 : ContextCompat.getColor(requireContext(), R.color.tm_primary);
         binding.tvRemainingBudget.setTextColor(remainingColor);
+        binding.progressBudgetUsage.setProgressTintList(ColorStateList.valueOf(remainingColor));
+
+        if (isOverBudget) {
+            binding.tvBudgetOverWarning.setVisibility(View.VISIBLE);
+            binding.tvBudgetOverWarning.setText(
+                    "Bütçe Aşımı: Tahmini bütçe " + currencyFormat.format(Math.abs(remaining)) + " TL aşıldı!"
+            );
+        } else {
+            binding.tvBudgetOverWarning.setVisibility(View.GONE);
+        }
 
         int usagePercent = estimated > 0
                 ? (int) Math.min(100, Math.round((totalSpent * 100.0) / estimated))
                 : (totalSpent > 0 ? 100 : 0);
         binding.progressBudgetUsage.setProgress(usagePercent);
 
-        String breakdown = String.format(
-                TR_LOCALE,
-                "Ulaşım: %s TL  •  Konaklama: %s TL\nYemek: %s TL  •  Diğer: %s TL",
-                currencyFormat.format(transportSum),
-                currencyFormat.format(hotelSum),
-                currencyFormat.format(foodSum),
-                currencyFormat.format(otherSum)
+        // Görsel kategori çubukları
+        int pTransport = toPercent(transportSum, totalSpent);
+        int pHotel = toPercent(hotelSum, totalSpent);
+        int pFood = toPercent(foodSum, totalSpent);
+        int pOther = toPercent(otherSum, totalSpent);
+
+        binding.tvCatTransportLabel.setText("Ulaşım: " + currencyFormat.format(transportSum) + " TL (%" + pTransport + ")");
+        binding.barCatTransport.setProgress(pTransport);
+
+        binding.tvCatHotelLabel.setText("Konaklama: " + currencyFormat.format(hotelSum) + " TL (%" + pHotel + ")");
+        binding.barCatHotel.setProgress(pHotel);
+
+        binding.tvCatFoodLabel.setText("Yemek: " + currencyFormat.format(foodSum) + " TL (%" + pFood + ")");
+        binding.barCatFood.setProgress(pFood);
+
+        binding.tvCatOtherLabel.setText("Diğer: " + currencyFormat.format(otherSum) + " TL (%" + pOther + ")");
+        binding.barCatOther.setProgress(pOther);
+
+        // Grup Harcama Bölüşümü (Splitwise tarzı)
+        String csv = currentTrip != null ? currentTrip.getParticipantsCsv() : "";
+        ExpenseSplitHelper.SplitSummary split = ExpenseSplitHelper.calculateSplit(
+                currentExpenses, csv, travelers
         );
-        binding.tvCategoryBreakdown.setText(breakdown);
+        binding.tvSplitParticipants.setText(
+                "Katılımcılar (" + split.participants.size() + "): " + String.join(", ", split.participants)
+        );
+        if (split.totalSpent <= 0.0) {
+            binding.tvSplitSummary.setText(
+                    "Grup harcamaları eklendikçe kim kime ne kadar ödeyecek burada otomatik hesaplanır."
+            );
+        } else if (split.participants.size() <= 1) {
+            binding.tvSplitSummary.setText(
+                    "Tek kişilik seyahat • Toplam: " + currencyFormat.format(split.totalSpent)
+                            + " TL (Grup bölüşümü için 'Kişileri Düzenle' ile isim ekle)"
+            );
+        } else if (split.transfers.isEmpty()) {
+            binding.tvSplitSummary.setText(
+                    "Kişi başı düşen: " + currencyFormat.format(split.perPersonShare)
+                            + " TL • Herkes eşit ödedi, borç yok ✓"
+            );
+        } else {
+            StringBuilder sb = new StringBuilder();
+            sb.append("Kişi başı düşen pay: ").append(currencyFormat.format(split.perPersonShare)).append(" TL\n");
+            for (ExpenseSplitHelper.SettlementTransfer tr : split.transfers) {
+                sb.append("• ").append(tr.fromPerson)
+                        .append(" → ").append(tr.toPerson)
+                        .append(": ").append(currencyFormat.format(tr.amount)).append(" TL\n");
+            }
+            binding.tvSplitSummary.setText(sb.toString().trim());
+        }
+    }
+
+    private void showEditParticipantsDialog() {
+        if (currentTrip == null) {
+            return;
+        }
+        final EditText input = new EditText(requireContext());
+        input.setHint("Virgülle ayırarak yazın (örn. Akif, Mehmet, Ali)");
+        String existing = currentTrip.getParticipantsCsv();
+        if (existing.isEmpty()) {
+            List<String> resolved = ExpenseSplitHelper.resolveParticipants(
+                    "", currentTrip.getTravelerCount(), currentExpenses
+            );
+            existing = String.join(", ", resolved);
+        }
+        input.setText(existing);
+        int pad = (int) (20 * getResources().getDisplayMetrics().density);
+        input.setPadding(pad, pad, pad, pad);
+
+        new MaterialAlertDialogBuilder(requireContext())
+                .setTitle("Seyahat Katılımcıları")
+                .setView(input)
+                .setNegativeButton("İptal", null)
+                .setPositiveButton("Kaydet", (dialog, which) -> {
+                    String value = input.getText() != null ? input.getText().toString().trim() : "";
+                    tripViewModel.updateTripParticipants(tripId, value);
+                })
+                .show();
+    }
+
+    private int toPercent(double part, double total) {
+        if (total <= 0.0 || part <= 0.0) {
+            return 0;
+        }
+        return (int) Math.min(100, Math.round((part * 100.0) / total));
     }
 
     private void showAddExpenseDialog() {
@@ -170,6 +268,21 @@ public class BudgetFragment extends Fragment {
         );
         spinnerAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         dialogBinding.spinnerExpenseCategory.setAdapter(spinnerAdapter);
+
+        List<String> participants = ExpenseSplitHelper.resolveParticipants(
+                currentTrip != null ? currentTrip.getParticipantsCsv() : "",
+                currentTrip != null ? currentTrip.getTravelerCount() : 1,
+                currentExpenses
+        );
+        ArrayAdapter<String> payerAdapter = new ArrayAdapter<>(
+                requireContext(),
+                android.R.layout.simple_dropdown_item_1line,
+                participants
+        );
+        dialogBinding.etExpensePaidBy.setAdapter(payerAdapter);
+        if (!participants.isEmpty()) {
+            dialogBinding.etExpensePaidBy.setText(participants.get(0), false);
+        }
 
         new MaterialAlertDialogBuilder(requireContext())
                 .setTitle("Harcama Ekle")
@@ -185,6 +298,12 @@ public class BudgetFragment extends Fragment {
                     String category = dialogBinding.spinnerExpenseCategory.getSelectedItem() != null
                             ? dialogBinding.spinnerExpenseCategory.getSelectedItem().toString()
                             : "Diğer";
+                    String paidBy = dialogBinding.etExpensePaidBy.getText() != null
+                            ? dialogBinding.etExpensePaidBy.getText().toString().trim()
+                            : "Ben";
+                    if (paidBy.isEmpty()) {
+                        paidBy = "Ben";
+                    }
 
                     if (title.isEmpty() || amountText.isEmpty()) {
                         Toast.makeText(requireContext(), "Lütfen açıklama ve tutar girin.", Toast.LENGTH_SHORT).show();
@@ -201,7 +320,7 @@ public class BudgetFragment extends Fragment {
                         Toast.makeText(requireContext(), "Tutar 0'dan büyük olmalıdır.", Toast.LENGTH_SHORT).show();
                         return;
                     }
-                    tripViewModel.addExpense(new Expense(tripId, title, category, amount));
+                    tripViewModel.addExpense(new Expense(tripId, title, category, amount, paidBy));
                 })
                 .show();
     }
@@ -237,6 +356,7 @@ public class BudgetFragment extends Fragment {
             public boolean areContentsTheSame(@NonNull Expense oldItem, @NonNull Expense newItem) {
                 return Objects.equals(oldItem.getTitle(), newItem.getTitle())
                         && Objects.equals(oldItem.getCategory(), newItem.getCategory())
+                        && Objects.equals(oldItem.getPaidBy(), newItem.getPaidBy())
                         && Double.compare(oldItem.getAmount(), newItem.getAmount()) == 0;
             }
         };
@@ -265,7 +385,9 @@ public class BudgetFragment extends Fragment {
 
             void bind(Expense expense) {
                 itemBinding.tvExpenseTitle.setText(expense.getTitle());
-                itemBinding.tvExpenseCategory.setText(expense.getCategory());
+                itemBinding.tvExpenseCategory.setText(
+                        expense.getCategory() + " • Ödeyen: " + expense.getPaidBy()
+                );
                 itemBinding.tvExpenseAmount.setText(currencyFormat.format(expense.getAmount()) + " TL");
 
                 itemBinding.btnDeleteExpense.setOnClickListener(v -> {

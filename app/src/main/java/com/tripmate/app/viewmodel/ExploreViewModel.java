@@ -88,8 +88,20 @@ public class ExploreViewModel extends AndroidViewModel {
         filteredCities.setValue(result);
     }
 
+    public LiveData<List<City>> getAllCities() {
+        return allCities;
+    }
+
     public LiveData<List<City>> getFilteredCities() {
         return filteredCities;
+    }
+
+    public int getDefaultOriginCityId() {
+        return repository.getDefaultOriginCityId();
+    }
+
+    public void setDefaultOriginCityId(int cityId) {
+        repository.setDefaultOriginCityId(cityId);
     }
 
     public LiveData<City> getCityById(int cityId) {
@@ -132,11 +144,15 @@ public class ExploreViewModel extends AndroidViewModel {
     }
 
     public void createTripFromCity(City city,
+                                   City originCity,
                                    long startDateMillis,
                                    long endDateMillis,
                                    double transportCost,
                                    String transportType,
+                                   int distanceKm,
+                                   int travelerCount,
                                    TripRepository.TripCreatedCallback callback) {
-        repository.createTripFromCity(city, startDateMillis, endDateMillis, transportCost, transportType, callback);
+        repository.createTripFromCity(city, originCity, startDateMillis, endDateMillis,
+                transportCost, transportType, distanceKm, travelerCount, callback);
     }
 }

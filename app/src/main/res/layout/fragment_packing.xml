@@ -83,6 +83,14 @@
                     android:text="Hava durumuna göre önerilen eşyalar otomatik eklendi."
                     android:textColor="@color/tm_on_surface_variant"
                     android:textSize="12sp" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvDailyWeather"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:clipToPadding="false"
+                    android:visibility="gone" />
             </LinearLayout>
 
             <LinearLayout
@@ -164,6 +172,60 @@
                 android:text="@string/add_packing_item"
                 app:cornerRadius="10dp"
                 app:icon="@drawable/ic_add" />
+
+            <!-- Smart Packing Templates -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Hazır Valiz Şablonları (Tek Tıkla Ekle)"
+                android:textColor="@color/tm_on_surface_variant"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipTemplateSea"
+                        style="@style/Widget.Material3.Chip.Assist"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="6dp"
+                        android:text="+ Deniz" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipTemplateNature"
+                        style="@style/Widget.Material3.Chip.Assist"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="6dp"
+                        android:text="+ Doğa" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipTemplateCulture"
+                        style="@style/Widget.Material3.Chip.Assist"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="6dp"
+                        android:text="+ Kültür" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipTemplateWinter"
+                        style="@style/Widget.Material3.Chip.Assist"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="+ Kış / Kayak" />
+                </LinearLayout>
+            </HorizontalScrollView>
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 

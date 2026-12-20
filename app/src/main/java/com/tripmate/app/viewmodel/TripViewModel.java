@@ -7,10 +7,12 @@ import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
+import com.tripmate.app.data.local.entity.City;
 import com.tripmate.app.data.local.entity.Expense;
 import com.tripmate.app.data.local.entity.PackingItem;
 import com.tripmate.app.data.local.entity.Trip;
 import com.tripmate.app.data.local.entity.TripPlace;
+import com.tripmate.app.data.local.entity.TripStop;
 import com.tripmate.app.data.repository.TripRepository;
 
 import java.util.List;
@@ -35,7 +37,11 @@ public class TripViewModel extends AndroidViewModel {
         this.allTrips = repository.getAllTrips();
     }
 
-    // --- Trips ---
+    // --- Cities & Trips ---
+
+    public LiveData<List<City>> getAllCities() {
+        return repository.getAllCities();
+    }
 
     public LiveData<List<Trip>> getAllTrips() {
         return allTrips;
@@ -51,6 +57,33 @@ public class TripViewModel extends AndroidViewModel {
 
     public void deleteTrip(Trip trip) {
         repository.deleteTrip(trip);
+    }
+
+    public void updateTripParticipants(long tripId, String participantsCsv) {
+        repository.updateTripParticipants(tripId, participantsCsv);
+    }
+
+    public LiveData<List<TripStop>> getStopsByTripId(long tripId) {
+        return repository.getStopsByTripId(tripId);
+    }
+
+    public LiveData<List<TripStop>> getAllStops() {
+        return repository.getAllStops();
+    }
+
+    public void createRoadTrip(City originCity,
+                               List<TripRepository.RoadTripStopDraft> stops,
+                               long startDateMillis,
+                               String transportType,
+                               int travelerCount,
+                               double transportCost,
+                               TripRepository.TripCreatedCallback callback) {
+        repository.createRoadTrip(originCity, stops, startDateMillis, transportType,
+                travelerCount, transportCost, callback);
+    }
+
+    public int getDefaultOriginCityId() {
+        return repository.getDefaultOriginCityId();
     }
 
     // --- Trip Places ---
@@ -69,6 +102,18 @@ public class TripViewModel extends AndroidViewModel {
 
     public void updatePlaceNote(long placeId, String note) {
         repository.updatePlaceNote(placeId, note);
+    }
+
+    public void updatePlaceSchedule(long placeId, int dayNumber, String timeSlot) {
+        repository.updatePlaceSchedule(placeId, dayNumber, timeSlot);
+    }
+
+    public void updatePlaceMemoryPhoto(long placeId, String memoryPhotoPath) {
+        repository.updatePlaceMemoryPhoto(placeId, memoryPhotoPath);
+    }
+
+    public void optimizeTripRoute(long tripId, double cityLat, double cityLon, TripRepository.RouteOptimizedCallback callback) {
+        repository.optimizeTripRoute(tripId, cityLat, cityLon, callback);
     }
 
     public void deleteTripPlace(TripPlace place) {
@@ -109,6 +154,10 @@ public class TripViewModel extends AndroidViewModel {
 
     public void deletePackingItem(PackingItem item) {
         repository.deletePackingItem(item);
+    }
+
+    public void applyPackingTemplate(long tripId, String templateType, TripRepository.PackingTemplateCallback callback) {
+        repository.applyPackingTemplate(tripId, templateType, callback);
     }
 
     // --- Weather ---

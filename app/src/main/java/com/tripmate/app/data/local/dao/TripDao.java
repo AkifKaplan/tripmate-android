@@ -30,6 +30,12 @@ public interface TripDao {
     @Query("SELECT * FROM trips ORDER BY startDateMillis ASC")
     LiveData<List<Trip>> getAllTrips();
 
+    @Query("SELECT * FROM trips ORDER BY startDateMillis ASC")
+    List<Trip> getAllTripsSync();
+
+    @Query("UPDATE trips SET participantsCsv = :participantsCsv WHERE id = :tripId")
+    void updateParticipants(long tripId, String participantsCsv);
+
     @Query("SELECT * FROM trips WHERE id = :tripId LIMIT 1")
     LiveData<Trip> getTripById(long tripId);
 

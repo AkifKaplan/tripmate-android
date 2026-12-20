@@ -13,7 +13,7 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * Seyahat tarihlerini, gezilecek yerler listesini ve tahmini bütçe özetini metin olarak paylaşır.
+ * Seyahat tarihlerini, kalkış/varış rotasını, gün bazlı gezilecek yerleri ve tahmini bütçe özetini paylaşır.
  */
 public final class ShareHelper {
 
@@ -35,16 +35,38 @@ public final class ShareHelper {
         String endStr = dateFormat.format(new Date(trip.getEndDateMillis()));
 
         StringBuilder sb = new StringBuilder();
-        sb.append("TripMate Seyahat Planım: ").append(trip.getCityName()).append("\n");
-        sb.append("Tarihler: ").append(startStr).append(" - ").append(endStr).append("\n");
+        if (trip.getOriginCityName() != null && !trip.getOriginCityName().isEmpty()) {
+            sb.append("TripMate Seyahat Planım: ")
+                    .append(trip.getOriginCityName())
+                    .append(" → ")
+                    .append(trip.getCityName())
+                    .append("\n");
+        } else {
+            sb.append("TripMate Seyahat Planım: ").append(trip.getCityName()).append("\n");
+        }
+        sb.append("Tarihler: ").append(startStr).append(" - ").append(endStr)
+                .append(" (").append(trip.getTravelerCount()).append(" kişi)\n");
+        if (trip.getDistanceKm() > 0) {
+            sb.append("Mesafe: ~").append(trip.getDistanceKm()).append(" km");
+            if (trip.getTransportType() != null && !trip.getTransportType().isEmpty()) {
+                sb.append(" • Ulaşım: ").append(trip.getTransportType());
+            }
+            sb.append("\n");
+        }
         sb.append("Tahmini Bütçe: ").append(currencyFormat.format(trip.getEstimatedBudget())).append(" TL\n\n");
         sb.append("Gezilecek Yerler:\n");
 
         if (places == null || places.isEmpty()) {
             sb.append("- Henüz mekan eklenmedi.\n");
         } else {
+            int lastDay = -1;
             for (TripPlace place : places) {
+                if (place.getDayNumber() != lastDay) {
+                    lastDay = place.getDayNumber();
+                    sb.append("\n").append(lastDay).append(". Gün:\n");
+                }
                 sb.append(place.isVisited() ? "[x] " : "[ ] ")
+                        .append("[").append(place.getTimeSlot()).append("] ")
                         .append(place.getName());
                 if (place.getNote() != null && !place.getNote().trim().isEmpty()) {
                     sb.append(" (Not: ").append(place.getNote().trim()).append(")");

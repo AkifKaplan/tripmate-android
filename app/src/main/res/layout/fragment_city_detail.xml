@@ -172,6 +172,61 @@
                     android:orientation="vertical"
                     android:layout_marginTop="6dp" />
 
+                <!-- Local Transit Card & Emergency Guide -->
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    app:cardBackgroundColor="@color/tm_surface"
+                    app:cardCornerRadius="14dp"
+                    app:strokeColor="@color/tm_outline"
+                    app:strokeWidth="1dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="14dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Şehir İçi Ulaşım Kartı &amp; Pratik Rehber"
+                            android:textColor="@color/tm_primary"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvTransitCardName"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="İstanbulkart"
+                            android:textColor="@color/tm_on_surface"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvTransitTip"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="Metro, tramvay ve otobüslerde geçerlidir."
+                            android:textColor="@color/tm_on_surface_variant"
+                            android:textSize="13sp" />
+
+                        <TextView
+                            android:id="@+id/tvEmergencyInfo"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:text="Acil Çağrı: 112 • Turizm Danışma: 176 • Zabıta/Belediye: 153"
+                            android:textColor="@color/tm_secondary"
+                            android:textSize="12sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
                 <!-- Plan Trip Card -->
                 <com.google.android.material.card.MaterialCardView
                     android:layout_width="match_parent"
@@ -196,6 +251,72 @@
                             android:textColor="@color/tm_primary"
                             android:textSize="18sp"
                             android:textStyle="bold" />
+
+                        <!-- Origin City Selector -->
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:text="Nereden? (Kalkış Şehri)"
+                            android:textColor="@color/tm_on_surface_variant"
+                            android:textSize="12sp" />
+
+                        <Spinner
+                            android:id="@+id/spinnerOriginCity"
+                            android:layout_width="match_parent"
+                            android:layout_height="44dp"
+                            android:layout_marginTop="4dp" />
+
+                        <!-- Route Distance, Duration & Smart Advice Box -->
+                        <LinearLayout
+                            android:id="@+id/layoutRouteSummary"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:background="@color/tm_surface_variant"
+                            android:orientation="vertical"
+                            android:padding="10dp">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    android:id="@+id/tvRouteDistanceSummary"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:text="İstanbul → Antalya • ~700 km"
+                                    android:textColor="@color/tm_on_surface"
+                                    android:textSize="13sp"
+                                    android:textStyle="bold" />
+
+                                <com.google.android.material.button.MaterialButton
+                                    android:id="@+id/btnOpenIntercityRoute"
+                                    style="@style/Widget.Material3.Button.TextButton"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="34dp"
+                                    android:insetTop="0dp"
+                                    android:insetBottom="0dp"
+                                    android:minWidth="0dp"
+                                    android:paddingHorizontal="8dp"
+                                    android:text="Yol Tarifi"
+                                    android:textSize="12sp"
+                                    app:icon="@drawable/ic_directions"
+                                    app:iconSize="16dp" />
+                            </LinearLayout>
+
+                            <TextView
+                                android:id="@+id/tvRouteSmartAdvice"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:text="Tahmini süre ve ulaşım önerisi hesaplanıyor..."
+                                android:textColor="@color/tm_on_surface_variant"
+                                android:textSize="12sp" />
+                        </LinearLayout>
 
                         <!-- Date Range Selectors -->
                         <LinearLayout
@@ -224,6 +345,58 @@
                                 android:layout_weight="1"
                                 android:text="Bitiş"
                                 app:cornerRadius="10dp" />
+                        </LinearLayout>
+
+                        <!-- Traveler Count Stepper -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="Kişi Sayısı"
+                                android:textColor="@color/tm_on_surface"
+                                android:textSize="14sp"
+                                android:textStyle="bold" />
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnTravelerMinus"
+                                style="@style/Widget.Material3.Button.OutlinedButton"
+                                android:layout_width="40dp"
+                                android:layout_height="40dp"
+                                android:insetTop="0dp"
+                                android:insetBottom="0dp"
+                                android:minWidth="0dp"
+                                android:padding="0dp"
+                                android:text="-"
+                                android:textSize="18sp" />
+
+                            <TextView
+                                android:id="@+id/tvTravelerCount"
+                                android:layout_width="48dp"
+                                android:layout_height="wrap_content"
+                                android:gravity="center"
+                                android:text="1"
+                                android:textColor="@color/tm_on_surface"
+                                android:textSize="16sp"
+                                android:textStyle="bold" />
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnTravelerPlus"
+                                style="@style/Widget.Material3.Button.OutlinedButton"
+                                android:layout_width="40dp"
+                                android:layout_height="40dp"
+                                android:insetTop="0dp"
+                                android:insetBottom="0dp"
+                                android:minWidth="0dp"
+                                android:padding="0dp"
+                                android:text="+"
+                                android:textSize="18sp" />
                         </LinearLayout>
 
                         <!-- Transport Spinner -->
